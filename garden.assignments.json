@@ -1922,8 +1922,16 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "입출력 제어 방식의 발전": {
+      "title": "입출력 제어 방식의 발전",
+      "hubs": [
+        "컴퓨터 시스템"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-11-28T10:31:17.189Z"
+  "lastAutoClassified": "2026-11-29T12:52:34.101Z"
 }

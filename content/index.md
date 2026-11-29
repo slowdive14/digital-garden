@@ -18,6 +18,7 @@ publish: true
 
 <!-- recent:start: 동기화할 때 실제 수정일 순으로 자동으로 채웁니다. 직접 고치지 마세요. -->
 
+- [[입출력 제어 방식의 발전|입출력 제어 방식의 발전]] <span class="recent-date">2026.11.29</span>
 - [[상속과 다형성|상속과 다형성]] <span class="recent-date">2026.11.28</span>
 - [[P - 정보의 출처가 중요한 게 아니라 어디 사용할지가 중요|정보의 출처가 중요한 게 아니라 어디 사용할지가 중요]] <span class="recent-date">2026.11.28</span>
 - [[데이터 영역, 스택 영역, 힙 영역|데이터 영역, 스택 영역, 힙 영역]] <span class="recent-date">2026.11.27</span>
@@ -25,7 +26,6 @@ publish: true
 - [[마이크로프로그램 제어기|마이크로프로그램 제어기]] <span class="recent-date">2026.11.26</span>
 - [[포인터로 메모리 참조하기|포인터로 메모리 참조하기]] <span class="recent-date">2026.11.25</span>
 - [[함수의 원형|함수의 원형]] <span class="recent-date">2026.11.25</span>
-- [[P - 베이지안 사고는 어떻게 인지적 편향을 완화하는가|베이지안 사고는 어떻게 인지적 편향을 완화하는가]] <span class="recent-date">2026.11.25</span>
 
 <!-- recent:end -->
 
