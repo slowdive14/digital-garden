@@ -286,6 +286,51 @@ function sharedAttachments() {
   return sharedIndex
 }
 
+// One sentence for the share card (custom/ogCard.tsx reads frontmatter
+// `cardSummary`): words the note's author wrote, never table cells run together.
+// First the template's own summary sections, then the first prose or quote line;
+// "" when the note is only tables, images and links.
+const SUMMARY_SECTIONS = ["한 줄로", "생각", "요약"]
+function plainLine(line) {
+  return line
+    .replace(/^\s*>\s?/, "")
+    .replace(/^\s*(?:[-*+]|\d+\.)\s+/, "")
+    .replace(/!\[\[[^\]]*\]\]|!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, "$2")
+    .replace(/\[\[([^\]]+)\]\]/g, (_, t) => t.replace(/^[A-Z]\s*-\s+/, "").split("#")[0])
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[*_`~=]{1,3}/g, "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+}
+function cardSummary(body) {
+  const lines = body.split(/\r?\n/)
+  const usable = (l) => {
+    const t = l.trim()
+    if (!t || t.startsWith("#") || t.startsWith("|") || t.startsWith("```") || /^-{3,}$/.test(t)) return ""
+    if (/^>\s*\[!/.test(t) || /^[^\s:]+::/.test(t)) return ""
+    const p = plainLine(t)
+    return p.length >= 12 ? p : ""
+  }
+  for (const name of SUMMARY_SECTIONS) {
+    const at = lines.findIndex((l) => new RegExp(`^#{1,6}\\s*${name}\\s*$`).test(l.trim()))
+    if (at < 0) continue
+    for (let i = at + 1; i < lines.length && !/^#{1,6}\s/.test(lines[i].trim()); i++) {
+      const p = usable(lines[i])
+      if (p) return p
+    }
+  }
+  let inCode = false
+  for (const l of lines) {
+    if (l.trim().startsWith("```")) inCode = !inCode
+    if (inCode) continue
+    const p = usable(l)
+    if (p) return p
+  }
+  return ""
+}
+
 function attachmentRefs(text) {
   const refs = new Set()
   for (const m of text.matchAll(/!\[\[([^\]|#]+)(?:[#|][^\]]*)?\]\]/g)) refs.add(m[1].trim())
@@ -406,6 +451,7 @@ function syncSource(source, state) {
     const fileBase = path.basename(file, ".md")
     const templateCreated = data.created
     const body = normalizeBody(parsed.content, data, fileBase)
+    data.cardSummary = cardSummary(body)
     // Vault notes: the written date is the date line in the body (picked up by
     // normalizeBody); failing that, the `updated` property. The `created`
     // property is the day the note's template was made, not the note.

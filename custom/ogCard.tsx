@@ -63,7 +63,9 @@ export const gardenCard: SocialImageOptions["imageStructure"] = ({ cfg, title, d
   const big = heading.length <= 22
   // Generated excerpts start with section headings ("생각", "발췌"); drop them.
   const desc = clip(
-    String(description ?? "")
+    // The sync picks a sentence the author wrote (cardSummary); the generated
+    // excerpt runs table cells and headings together.
+    String(typeof fm.cardSummary === "string" ? fm.cardSummary : (description ?? ""))
       .replace(/\s+/g, " ")
       .replace(/(^|\s)(생각|발췌|요약|References?)(?=\s)/g, " ")
       .replace(/\s+/g, " ")
