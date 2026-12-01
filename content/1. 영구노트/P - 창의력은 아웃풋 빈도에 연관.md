@@ -3,6 +3,7 @@ publish: true
 created: '2022-12-16'
 modified: '2024-12-11'
 title: 창의력은 아웃풋 빈도에 연관
+cardSummary: '자주 아웃풋을 내면 그렇지 않을 때보다 기준이 느슨해지고, 그만큼 더 창의적이 됨.'
 noteType: 문헌 메모
 ---
 

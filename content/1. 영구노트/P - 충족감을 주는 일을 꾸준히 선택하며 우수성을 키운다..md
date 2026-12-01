@@ -3,6 +3,7 @@ publish: true
 created: '2022-01-17'
 modified: '2024-12-11'
 title: 충족감을 주는 일을 꾸준히 선택하며 우수성을 키운다.
+cardSummary: '주제 : #리더십 #자기계발 #마인드셋'
 noteType: 문헌 메모
 ---
 ### 발췌

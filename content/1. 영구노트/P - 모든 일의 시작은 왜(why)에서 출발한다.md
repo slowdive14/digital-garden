@@ -3,6 +3,7 @@ title: 모든 일의 시작은 왜(why)에서 출발한다
 publish: true
 created: '2022-03-29'
 modified: '2024-12-11'
+cardSummary: 영어회화를 잘하고자 하는 목적이 무엇인가?
 noteType: 문헌 메모
 ---
 

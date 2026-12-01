@@ -3,6 +3,7 @@ title: 힘들지만 하기로 했으니 그냥 하는 것
 publish: true
 created: '2022-06-04'
 modified: '2024-12-11'
+cardSummary: 신영복 수필에 "어리석은 자의 우직함이 세상을 조금씩 바꿔갑니다"라는 말이 있다고 함.
 noteType: 문헌 메모
 ---
 

@@ -3,6 +3,9 @@ publish: true
 created: '2023-07-06'
 modified: '2024-12-11'
 title: 미래자기와의 연결이 강할수록 현 시점에서 더 나은 판단이 가능
+cardSummary: >-
+  The more connected you are to your longer term future self, the better and
+  more thoughtful and more proactive decisions you'll make in the present.
 noteType: 문헌 메모
 ---
 

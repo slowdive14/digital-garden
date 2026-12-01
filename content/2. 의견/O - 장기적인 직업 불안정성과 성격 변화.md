@@ -3,6 +3,10 @@ title: 장기적인 직업 불안정성과 성격 변화
 publish: true
 created: '2024-12-11'
 modified: '2024-12-11'
+cardSummary: >-
+  Just as it takes many years to develop patterns of thoughts, feelings, and
+  behaviors, it will take some time—perhaps many years—to alter them. But the
+  good news is that change is possible.
 noteType: 의견
 ---
 

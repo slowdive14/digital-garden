@@ -3,6 +3,7 @@ title: 창의성도 습관이다
 publish: true
 created: '2024-12-11'
 modified: '2024-12-11'
+cardSummary: 창의성은 타고나는 것이라기보다 일련의 습관이 모인 결과에 가깝습니다.
 noteType: 의견
 ---
 

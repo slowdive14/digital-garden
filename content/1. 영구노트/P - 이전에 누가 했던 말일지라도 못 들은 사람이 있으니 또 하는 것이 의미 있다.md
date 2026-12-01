@@ -3,6 +3,7 @@ title: 이전에 누가 했던 말일지라도 못 들은 사람이 있으니 �
 publish: true
 created: '2022-07-19'
 modified: '2024-12-11'
+cardSummary: 창작을 저해하는 자기의심에 대한 해법 중 하나
 noteType: 문헌 메모
 ---
 

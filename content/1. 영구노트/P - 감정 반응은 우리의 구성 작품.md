@@ -3,6 +3,7 @@ title: 감정 반응은 우리의 구성 작품
 publish: true
 created: '2022-10-14'
 modified: '2024-12-11'
+cardSummary: '지각이 차지하는 비중은 10%, 예측을 비롯한 하향식 과정이 차지하는 비율은 90%'
 noteType: 문헌 메모
 ---
 

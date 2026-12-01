@@ -3,6 +3,7 @@ publish: true
 created: '2024-12-11'
 modified: '2024-12-11'
 title: 굶주린 물고기의 전투력이 상승하는 이유
+cardSummary: 경력에서 불확실함을 느끼는 것의 이점이 있을까요?
 noteType: 의견
 ---
 경력에서 불확실함을 느끼는 것의 이점이 있을까요? 

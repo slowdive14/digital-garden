@@ -3,6 +3,7 @@ publish: true
 created: '2023-04-05'
 modified: '2024-12-11'
 title: 개념 지도를 통한 시각화의 이점
+cardSummary: 시각화가 효과를 발휘하려면 화면 크기가 커야 한다는 게 익스텐드 마인드 저자의 주장.
 noteType: 문헌 메모
 ---
 

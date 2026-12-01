@@ -3,6 +3,7 @@ publish: true
 created: '2022-12-18'
 modified: '2024-12-11'
 title: '라이팅을 많이. 많이 쓰면 스피킹 시 모르는 부분이 어딘지, 어떻게 해결해야 하는지 알 수 있다'
+cardSummary: 라이팅시 의도적으로 안 쓰는 영어 세 개 포함.
 noteType: 문헌 메모
 ---
 

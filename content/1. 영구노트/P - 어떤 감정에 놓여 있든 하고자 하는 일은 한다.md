@@ -3,6 +3,7 @@ title: 어떤 감정에 놓여 있든 하고자 하는 일은 한다
 publish: true
 created: '2022-10-01'
 modified: '2024-12-11'
+cardSummary: 감정이 별로인 날에도 해야 할 일들을 잘 하는 것이 중요함을 반복적으로 배우는 중임.
 noteType: 문헌 메모
 ---
 

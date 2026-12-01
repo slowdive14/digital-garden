@@ -3,6 +3,7 @@ publish: true
 created: '2022-07-28'
 modified: '2024-12-11'
 title: 에베레스트를 오르면서 스트레스 안 받기를 바라는가
+cardSummary: 중요한 목표를 달성하기 위해 분투하는 과정에서 스트레스는 필연적
 noteType: 문헌 메모
 ---
 

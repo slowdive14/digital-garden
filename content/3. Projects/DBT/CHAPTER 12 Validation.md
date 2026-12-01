@@ -3,6 +3,7 @@ title: CHAPTER 12 Validation
 publish: true
 created: '2024-12-11'
 modified: '2024-12-11'
+cardSummary: 'Just listening, looking, being there with and for someone else is validating.'
 noteType: 프로젝트
 ---
 

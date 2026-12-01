@@ -3,6 +3,7 @@ publish: true
 created: '2022-01-07'
 modified: '2024-12-11'
 title: 머리를 쓰지 않으면 내 것으로 소화되지 않는다
+cardSummary: 스스로 머리를 써서 알게 된 것이 남이 만든 지식을 받아먹는 것보다 한층 더 확실하게 내 것이 된다.
 noteType: 문헌 메모
 ---
 

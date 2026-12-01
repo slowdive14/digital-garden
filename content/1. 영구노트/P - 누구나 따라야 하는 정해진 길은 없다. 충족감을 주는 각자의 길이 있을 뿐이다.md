@@ -3,6 +3,7 @@ title: 누구나 따라야 하는 정해진 길은 없다. 충족감을 주는 �
 publish: true
 created: '2022-01-13'
 modified: '2024-12-11'
+cardSummary: 어떤 일련의 보편적 노선을 통해서 우수함을 성취한다 해도 충족감을 얻기 어려운 시대이다.
 noteType: 문헌 메모
 ---
 

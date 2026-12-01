@@ -3,6 +3,7 @@ title: 현재 느끼는 부정적 감정들도 소중하다
 publish: true
 created: '2022-07-03'
 modified: '2024-12-11'
+cardSummary: 충만한 삶을 산다는 것은 다양한 감정을 빠짐없이 경험하며 살아가는 것을 의미하기도 한다.
 noteType: 문헌 메모
 ---
 

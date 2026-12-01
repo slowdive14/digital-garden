@@ -3,6 +3,7 @@ publish: true
 created: '2023-03-15'
 modified: '2024-12-11'
 title: 디스크탈출증이 통증의 원인인 경우는 거의 없다
+cardSummary: 디스크탈출증이 통증의 원인인 경우는 거의 없다.
 noteType: 문헌 메모
 ---
 

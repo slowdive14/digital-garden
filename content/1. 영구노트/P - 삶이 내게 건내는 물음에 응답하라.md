@@ -3,6 +3,7 @@ title: 삶이 내게 건내는 물음에 응답하라
 publish: true
 created: '2022-08-22'
 modified: '2024-12-11'
+cardSummary: 삶이 내게 반복적으로 들려주는 소리를 듣기 위해서는
 noteType: 문헌 메모
 ---
 

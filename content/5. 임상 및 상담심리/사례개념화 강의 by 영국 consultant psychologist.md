@@ -2,6 +2,9 @@
 publish: true
 created: '2024-12-11'
 modified: '2024-12-11'
+cardSummary: >-
+  Talking Therapy Episode 10: Case Formulation: The Key to Effective Therapy -
+  YouTube
 noteType: 임상·상담 메모
 ---
 [Talking Therapy Episode 10: Case Formulation: The Key to Effective Therapy - YouTube](https://youtu.be/ycrkgG1O8pk)

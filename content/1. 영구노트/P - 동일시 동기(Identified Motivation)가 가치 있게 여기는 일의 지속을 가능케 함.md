@@ -3,6 +3,9 @@ publish: true
 created: '2023-01-10'
 modified: '2024-12-11'
 title: 동일시 동기(Identified Motivation)가 가치 있게 여기는 일의 지속을 가능케 함
+cardSummary: >-
+  내재적 동기에서 동일시 동기(identified motivation)으로 간다는 것은 그 일이 고되도 나의 가치에 부합하기 때문에 의미있는
+  일이라 여기며 계속 해나간다는 것. pacific trail 성공한 사람들이 경험한 것이 이런 동기 변화.
 noteType: 문헌 메모
 ---
 

@@ -3,6 +3,7 @@ publish: true
 created: '2022-07-21'
 modified: '2024-12-11'
 title: 언어학습에서 당신은 어떻게 즐거움을 유지할 것인가
+cardSummary: 사회적 관계 안에서 보상을 획득하는 것이 가장 강력한 즐거움일 수 있다.
 noteType: 문헌 메모
 ---
 

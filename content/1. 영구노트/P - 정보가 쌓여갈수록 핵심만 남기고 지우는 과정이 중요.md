@@ -3,6 +3,7 @@ title: 정보가 쌓여갈수록 핵심만 남기고 지우는 과정이 중요
 publish: true
 created: '2022-07-27'
 modified: '2024-12-11'
+cardSummary: 주기적으로 핵심만 남기거나 불필요한 부분을 지우지 않으면 지식이 아니라 쓰레기더미가 됨
 noteType: 문헌 메모
 ---
 

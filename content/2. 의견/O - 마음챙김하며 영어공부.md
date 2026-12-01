@@ -3,6 +3,7 @@ title: 마음챙김하며 영어공부
 publish: true
 created: '2024-12-11'
 modified: '2024-12-11'
+cardSummary: '마음챙김의 본질은 기꺼이 다시 시작하고 또 다시 시작하는 것이다.[^1]'
 noteType: 의견
 ---
 

@@ -3,6 +3,7 @@ title: 위계적 아웃라인보다 토픽 수준의 아웃라인으로 글을 �
 publish: true
 created: '2022-04-01'
 modified: '2024-12-11'
+cardSummary: '토픽(질문)별로 노트(인용구 및 출처 포함)를 모으고, 토픽의 제시 순서를 정한다.'
 noteType: 문헌 메모
 ---
 

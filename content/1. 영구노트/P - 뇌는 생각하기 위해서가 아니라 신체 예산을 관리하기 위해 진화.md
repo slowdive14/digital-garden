@@ -3,6 +3,7 @@ publish: true
 created: '2023-04-03'
 modified: '2024-12-11'
 title: 뇌는 생각하기 위해서가 아니라 신체 예산을 관리하기 위해 진화
+cardSummary: 위 인용구에서처럼 또 다른 중요한 뇌의 기능은 내외부에서 유입되는 데이터를 해석하는 것.
 noteType: 문헌 메모
 ---
 

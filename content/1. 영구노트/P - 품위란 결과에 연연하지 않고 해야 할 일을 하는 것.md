@@ -3,6 +3,7 @@ title: 품위란 결과에 연연하지 않고 해야 할 일을 하는 것
 publish: true
 created: '2022-05-19'
 modified: '2024-12-11'
+cardSummary: 전념을 품위로 이해한 것이 참신함.
 noteType: 문헌 메모
 ---
 

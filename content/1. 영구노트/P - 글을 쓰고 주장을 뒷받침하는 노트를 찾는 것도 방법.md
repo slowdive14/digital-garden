@@ -3,6 +3,7 @@ title: 글을 쓰고 주장을 뒷받침하는 노트를 찾는 것도 방법
 publish: true
 created: '2022-04-04'
 modified: '2024-12-11'
+cardSummary: 노트를 참고해서 글을 쓴다기보다 글을 쓰고 내 생각을 뒷받침하는 노트를 글에 녹인다.
 noteType: 문헌 메모
 ---
 

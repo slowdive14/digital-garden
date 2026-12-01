@@ -3,6 +3,7 @@ title: 글쓰는 행위는 담아내어 견디는 과정이다
 publish: true
 created: '2022-07-13'
 modified: '2024-12-11'
+cardSummary: 고통을 견디고 스스로를 타당화하는 과정이 아닐지
 noteType: 문헌 메모
 ---
 

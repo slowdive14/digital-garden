@@ -3,6 +3,7 @@ publish: true
 created: '2023-11-15'
 modified: '2024-12-11'
 title: 설득은 상대방과 합의할 수 있는 내용을 찾는 데서부터 시작
+cardSummary: 토론은 전투가 아니라 댄스라는 것
 noteType: 문헌 메모
 ---
 

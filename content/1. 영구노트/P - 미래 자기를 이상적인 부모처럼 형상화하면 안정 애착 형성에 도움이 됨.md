@@ -3,6 +3,7 @@ publish: true
 created: '2024-12-11'
 modified: '2024-12-11'
 title: 미래 자기를 이상적인 부모처럼 형상화하면 안정 애착 형성에 도움이 됨
+cardSummary: chatgpt가 아래 원문 번역 글을 요약한 내용
 noteType: 문헌 메모
 ---
 *chatgpt가 아래 원문 번역 글을 요약한 내용*

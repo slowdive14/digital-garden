@@ -3,6 +3,7 @@ title: 글쓰기에서의 창조력이란
 publish: true
 created: '2022-08-14'
 modified: '2024-12-11'
+cardSummary: 메모를 모으고 알맹이만 남기는 과정이 글쓰기의 팔할. 나머지 이할은 말이 되게 연결하는 것.
 noteType: 문헌 메모
 ---
 

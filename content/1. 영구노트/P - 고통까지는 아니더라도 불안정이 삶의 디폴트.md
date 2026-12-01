@@ -3,6 +3,7 @@ title: 고통까지는 아니더라도 불안정이 삶의 디폴트
 publish: true
 created: '2022-06-09'
 modified: '2024-12-11'
+cardSummary: 취약성과 불안정한 상태 자체가 인간의 기본 속성인데 이를 통제하려는 것이 어불성설이라는 맥락
 noteType: 문헌 메모
 ---
 

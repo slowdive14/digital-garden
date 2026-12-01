@@ -2,6 +2,7 @@
 publish: true
 created: '2024-12-11'
 modified: '2024-12-11'
+cardSummary: 옵시디언(Obsidian)을 활용하여 메모 모아 글쓰기
 noteType: 의견
 ---
 

@@ -3,6 +3,7 @@ publish: true
 created: '2022-05-30'
 modified: '2024-12-11'
 title: 자기 이야기로 풀 때 가장 효과적으로 언어 습득
+cardSummary: '핵심: 언어를 배우는 가장 빠른 길은 자기 이야기에 그 언어를 담아내는 것임'
 noteType: 문헌 메모
 ---
 

@@ -3,6 +3,7 @@ publish: true
 created: '2023-12-19'
 modified: '2024-12-11'
 title: '일단 저질러야 성공 가능성이 생기고, 실패는 생각만큼 아프지 않다'
+cardSummary: '최고의 팁: 자신에게 유리한 방향으로 확률 재구성하기'
 noteType: 문헌 메모
 ---
 

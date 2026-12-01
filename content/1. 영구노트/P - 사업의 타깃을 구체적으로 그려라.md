@@ -3,6 +3,7 @@ publish: true
 created: '2023-02-07'
 modified: '2024-12-11'
 title: 사업의 타깃을 구체적으로 그려라
+cardSummary: 하루를 충실하게 살고 싶지만 스스로가 게으르다 여기고
 noteType: 문헌 메모
 ---
 

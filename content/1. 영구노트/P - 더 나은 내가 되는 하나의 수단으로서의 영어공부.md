@@ -3,6 +3,7 @@ title: 더 나은 내가 되는 하나의 수단으로서의 영어공부
 publish: true
 created: '2022-07-03'
 modified: '2024-12-11'
+cardSummary: 네이티브만큼 유창해지는 게 목적이 아니라 더 나은 내가 되는 게 영어공부의 목적이다.
 noteType: 문헌 메모
 ---
 

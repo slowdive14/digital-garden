@@ -3,6 +3,7 @@ publish: true
 created: '2022-12-21'
 modified: '2024-12-11'
 title: 시간을 잘 활용하려면 일의 진행 과정을 기록
+cardSummary: 이 저자는 시간의 기회비용에 관해 생각하라고 함. 즉 무언가를 함으로써 무언가를 못하게 되는 것임.
 noteType: 문헌 메모
 ---
 

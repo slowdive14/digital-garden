@@ -3,6 +3,7 @@ title: 동기가 높든 낮든 자기규율을 따른다
 publish: true
 created: '2022-06-15'
 modified: '2024-12-11'
+cardSummary: 방향이 맞다고 생각한다면 동기 수준의 변화는 중요하지 않다. 해야 할 일을 그저 하는 것이 중요하다.
 noteType: 문헌 메모
 ---
 

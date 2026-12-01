@@ -3,6 +3,7 @@ title: 책의 내용을 내 것으로 소화하는 법(분석적 읽기)
 publish: true
 created: '2022-03-24'
 modified: '2024-12-11'
+cardSummary: 앞으로 책 읽을 때 이런 질문에 답하면서 읽으면 유익할 듯
 noteType: 문헌 메모
 ---
 

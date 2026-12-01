@@ -3,6 +3,10 @@ publish: true
 created: '2023-04-21'
 modified: '2024-12-11'
 title: 유창성은 맥락의존적
+cardSummary: >-
+  the author advocates for setting personalized language learning goals based on
+  individual needs and interests. 자기 욕구와 관심에 근거한 개인화된 영어 공부 목적을 세우는 것이 중요함을 언급함.
+  유창성은 맥락의존적이고 개인화된 것임. 2023-04-22
 noteType: 문헌 메모
 ---
 

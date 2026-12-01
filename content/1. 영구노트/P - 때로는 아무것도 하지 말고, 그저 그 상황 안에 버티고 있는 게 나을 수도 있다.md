@@ -3,6 +3,7 @@ publish: true
 created: '2023-05-30'
 modified: '2024-12-11'
 title: '때로는 아무것도 하지 말고, 그저 그 상황 안에 버티고 있는 게 나을 수도 있다'
+cardSummary: 상담에서도 너무 잘하려고 하지 말고 그저 버티고 있어야 할 때가 있다.
 noteType: 문헌 메모
 ---
 

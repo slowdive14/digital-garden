@@ -3,6 +3,7 @@ title: 질문을 중심으로 메모를 엮는다
 publish: true
 created: '2022-04-01'
 modified: '2024-12-11'
+cardSummary: '노트(메모)가 기존 질문 중 어디 속하는지, 속하지 않는다면 어떤 질문을 새로 만들 것인지 고민해서 배치하는 게 중요'
 noteType: 문헌 메모
 ---
 

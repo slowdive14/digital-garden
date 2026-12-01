@@ -3,6 +3,7 @@ title: 영어공부 회의감이 밀려올 때의 셀프 마음 처방
 publish: true
 created: '2024-12-11'
 modified: '2024-12-11'
+cardSummary: 오늘로서 영어공부 1523일차입니다. 스피킹을 해야겠다고 마음먹고 달려든 지 600일 정도 됐고요.
 noteType: 의견
 ---
 

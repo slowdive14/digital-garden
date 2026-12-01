@@ -3,6 +3,7 @@ publish: true
 created: '2024-12-11'
 modified: '2024-12-11'
 title: Quick Memo Plugin 설치 가이드
+cardSummary: "Obsidian을 엽니다. \U0001F4C2"
 noteType: 문헌 메모
 ---
 # Quick Memo Plugin 설치 가이드 📝✨

@@ -3,6 +3,7 @@ title: 창의성은 좋은 작업 습관의 결과
 publish: true
 created: '2022-07-25'
 modified: '2024-12-11'
+cardSummary: 지속할 수 있는 습관의 결과라는 것이 희망적임.
 noteType: 문헌 메모
 ---
 

@@ -3,6 +3,7 @@ title: 유연한 마음의 극치(peak mind)를 가능케 하는 메모 습관
 publish: true
 created: '2024-12-11'
 modified: '2024-12-11'
+cardSummary: 작년 12월 무렵부터 시작한 메모 습관이 어느덧 312일차입니다.
 noteType: 의견
 ---
 

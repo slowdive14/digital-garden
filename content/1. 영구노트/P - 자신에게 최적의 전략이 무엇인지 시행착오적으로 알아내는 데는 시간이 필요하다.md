@@ -3,6 +3,7 @@ title: 자신에게 최적의 전략이 무엇인지 시행착오적으로 알�
 publish: true
 created: '2022-02-09'
 modified: '2024-12-11'
+cardSummary: 스피킹을 잘하는 데 도움이 되는 자신만의 방식을 찾아야 한다.
 noteType: 문헌 메모
 ---
 

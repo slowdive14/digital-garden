@@ -3,6 +3,10 @@ publish: true
 created: '2022-11-10'
 modified: '2024-12-11'
 title: 팬데믹으로 인해 위기에 처한 영국 프리랜서 음악가의 대처 방법
+cardSummary: >-
+  (cognitive) 현 순간에 머물기: Another common strategy, used particularly by
+  mid-career participants, was trying to live in the here and now and not allow
+  yourself to ruminate
 noteType: 문헌 메모
 ---
 

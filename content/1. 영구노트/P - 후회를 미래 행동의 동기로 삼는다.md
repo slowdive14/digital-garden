@@ -3,6 +3,7 @@ title: 후회를 미래 행동의 동기로 삼는다
 publish: true
 created: '2022-03-28'
 modified: '2024-12-11'
+cardSummary: 과오를 직면하는 것은 상당한 불안이 수반됨. 지나친 후회나 죄책감은 이 불안으로부터 도피하는 방식일 수 있음.
 noteType: 문헌 메모
 ---
 

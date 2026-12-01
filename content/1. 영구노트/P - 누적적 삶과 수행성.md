@@ -3,6 +3,7 @@ publish: true
 created: '2023-06-26'
 modified: '2024-12-11'
 title: 누적적 삶과 수행성
+cardSummary: 여기서 수행성이란 내가 행한 것을 나로 인식하는 것이 점점 가능해진다는 의미임.
 noteType: 문헌 메모
 ---
 

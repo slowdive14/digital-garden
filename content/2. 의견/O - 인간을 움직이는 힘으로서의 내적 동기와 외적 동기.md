@@ -3,6 +3,7 @@ publish: true
 created: '2024-12-11'
 modified: '2024-12-11'
 title: 인간을 움직이는 힘으로서의 내적 동기와 외적 동기
+cardSummary: '이미지 출처: 텐아시아'
 noteType: 의견
 ---
 

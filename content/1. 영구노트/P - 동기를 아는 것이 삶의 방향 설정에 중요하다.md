@@ -3,6 +3,7 @@ title: 동기를 아는 것이 삶의 방향 설정에 중요하다
 publish: true
 created: '2022-01-19'
 modified: '2024-12-11'
+cardSummary: 동기가 습관 지속의 핵심은 아니지만 동기를 알아야 어떤 습관을 지속할지 선택하는 것이 가능하다.
 noteType: 문헌 메모
 ---
 

@@ -3,6 +3,7 @@ title: 유능한 상담자란
 publish: true
 created: '2022-03-15'
 modified: '2024-12-11'
+cardSummary: 불확실성을 수용하고 통제감을 내려놓는 상담자가 유능한 상담자 아닌가.
 noteType: 문헌 메모
 ---
 

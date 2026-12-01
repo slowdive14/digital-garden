@@ -3,6 +3,7 @@ title: 삶을 충실히 살기 위한 주의조절
 publish: true
 created: '2022-09-09'
 modified: '2024-12-11'
+cardSummary: 저자는 하루 12분 호흡명상이 변화를 가져올 수 있다고 주장함
 noteType: 문헌 메모
 ---
 

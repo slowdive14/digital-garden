@@ -3,6 +3,7 @@ title: 할 수 있는 것을 하고 결과는 내려 놓는다
 publish: true
 created: '2022-04-28'
 modified: '2024-12-11'
+cardSummary: 영어든 글쓰기든 할 수 있는 것을 하고 가시적 성과가 없다 하더라도 좌절하지 않는다.
 noteType: 문헌 메모
 ---
 

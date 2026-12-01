@@ -3,6 +3,7 @@ title: 가설은 잠시 잊고 상담 회기에 집중한다
 publish: true
 created: '2022-03-18'
 modified: '2024-12-11'
+cardSummary: 내담자에 대한 청사진을 갖고 있되 회기 안에서는 내려놓을 수 있어야 함.
 noteType: 문헌 메모
 ---
 

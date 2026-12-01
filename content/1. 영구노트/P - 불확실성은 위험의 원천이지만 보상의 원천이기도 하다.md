@@ -3,6 +3,7 @@ title: 불확실성은 위험의 원천이지만 보상의 원천이기도 하�
 publish: true
 created: '2022-01-10'
 modified: '2024-12-11'
+cardSummary: 불확실성은 위험의 원천이기도 하지만 보상의 원천이기도 하다.
 noteType: 문헌 메모
 ---
 

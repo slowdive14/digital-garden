@@ -3,6 +3,7 @@ title: 나가떨어지지는 않을 만큼의 스트레스가 배움을 최적�
 publish: true
 created: '2022-01-21'
 modified: '2024-12-11'
+cardSummary: 저자의 주장에 따르면 잔잔한 스트레스는 몸을 병들게 하고 강한 스트레스는 몸을 강하게 만든다.
 noteType: 문헌 메모
 ---
 

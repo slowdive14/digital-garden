@@ -3,6 +3,7 @@ publish: true
 created: '2022-07-20'
 modified: '2024-12-11'
 title: 확연히 발전한 자기를 만나는 기쁨
+cardSummary: 특히 "조금씩 새로운 언어를 사용하는 데 익숙한 스스로를 만나는 기쁨"이 더 어려운 도전을 가능케 한다.
 noteType: 문헌 메모
 ---
 

@@ -3,6 +3,7 @@ title: 창작 과정이 다른 사람에게도 의미가 있다면 그것 자체
 publish: true
 created: '2022-07-07'
 modified: '2024-12-11'
+cardSummary: 내게 의미 있는 것이 다른 사람에게도 의미 있다면 그것보다 더 큰 보상은 없다는 것.
 noteType: 문헌 메모
 ---
 

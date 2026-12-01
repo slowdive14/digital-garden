@@ -3,6 +3,7 @@ publish: true
 created: '2024-12-11'
 modified: '2024-12-11'
 title: 행복으로 가는 우회로를 찾아서
+cardSummary: Photo by Mariah Krafft on Unsplash
 noteType: 의견
 ---
 

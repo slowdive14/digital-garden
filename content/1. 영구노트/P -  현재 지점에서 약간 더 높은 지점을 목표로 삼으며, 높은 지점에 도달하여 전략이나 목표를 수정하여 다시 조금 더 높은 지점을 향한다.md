@@ -3,6 +3,7 @@ title: '현재 지점에서 약간 더 높은 지점을 목표로 삼으며, 높
 publish: true
 created: '2022-02-11'
 modified: '2024-12-11'
+cardSummary: 저자가 말하는 경사 상승 의 원리
 noteType: 문헌 메모
 ---
 

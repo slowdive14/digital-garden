@@ -3,6 +3,7 @@ title: 블로그는 청중을 향하는 공간이라기보다 자신의 생각�
 publish: true
 created: '2022-03-15'
 modified: '2024-12-11'
+cardSummary: 생각하고 쓰는 것이 아니라 쓰면서 생각한다.
 noteType: 문헌 메모
 ---
 

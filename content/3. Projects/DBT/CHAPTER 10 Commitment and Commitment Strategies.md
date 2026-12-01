@@ -3,6 +3,7 @@ title: CHAPTER 10 Commitment and Commitment Strategies
 publish: true
 created: '2022-03-25'
 modified: '2024-12-11'
+cardSummary: DBT를 받게 되는 사람은 인생에서 너무 많은 실패와 좌절을 경험해 왔기 때문에 전념한다는 것 자체가 난제일 수 있음.
 noteType: 프로젝트
 ---
 

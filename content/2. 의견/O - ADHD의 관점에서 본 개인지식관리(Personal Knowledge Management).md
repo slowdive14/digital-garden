@@ -3,6 +3,9 @@ title: ADHD의 관점에서 본 개인지식관리(Personal Knowledge Management
 publish: true
 created: '2024-12-11'
 modified: '2024-12-11'
+cardSummary: >-
+  Marie Poulin, Jesse J. Anderson, Bryan Jenks, Karaminder Ghuman: PKM Through
+  the Lens of ADHD - YouTube
 noteType: 의견
 ---
 

@@ -3,6 +3,9 @@ title: "Four Thousand Weeks by\_Oliver Burkeman"
 publish: true
 created: '2024-12-11'
 modified: '2024-12-11'
+cardSummary: >-
+  시간을 효율적으로 쓰는 것에 진심인 사람은 가용한 시간 안에서 더 많은 것을 이루기 위해 쉴 틈 없이 애를 쓰게 됩니다. 이 책은 그런 효율
+  추구 자체가 비효율을 야기할 수도 있다고 말합니다.
 noteType: 책
 ---
 

@@ -3,6 +3,7 @@ publish: true
 created: '2023-03-31'
 modified: '2024-12-11'
 title: 공간적 사고가 추상적 사고를 보완함
+cardSummary: 옵시디언 캔바스나 스크린탈 같은 시각화 도구가 추상적 사고에 유용함.
 noteType: 문헌 메모
 ---
 

@@ -1,6 +1,7 @@
 ---
 created: '2026-11-12'
 publish: true
+cardSummary: 자비함이 부족하고 마음이 분열되어 미움이 사랑을 삼킬 때 세상이 이를 알아차리라고 기회를 주는 듯
 modified: '2026-11-21'
 noteType: 문헌 메모
 title: 자비는 그 사람 전체를 미움 속에 가두지 않는 일

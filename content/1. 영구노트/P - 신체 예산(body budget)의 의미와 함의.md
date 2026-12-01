@@ -3,6 +3,9 @@ publish: true
 created: '2022-10-14'
 modified: '2024-12-11'
 title: 신체 예산(body budget)의 의미와 함의
+cardSummary: >-
+  신체 예산에 적절한 감정 라벨링을 하는 것도 중요하지만, 근본적으로 신체 기능 수준 향상을 위한 일상적 실천이 보다 거시적인 수준에서 중요할
+  수 있다는 것
 noteType: 문헌 메모
 ---
 

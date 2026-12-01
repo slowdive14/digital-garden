@@ -3,6 +3,7 @@ publish: true
 created: '2023-04-18'
 modified: '2024-12-11'
 title: 주의력과 충동성을 조절하는 기능을 하는 메모
+cardSummary: 메모는 산만을 극복하고 충동을 조절하여 주의력이 분산되지 않도록 돕는 데 탁월한 역할을 한다.
 noteType: 문헌 메모
 ---
 

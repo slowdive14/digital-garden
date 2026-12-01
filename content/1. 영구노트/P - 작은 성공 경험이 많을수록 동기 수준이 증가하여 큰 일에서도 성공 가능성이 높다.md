@@ -3,6 +3,7 @@ title: 작은 성공 경험이 많을수록 동기 수준이 증가하여 큰 �
 publish: true
 created: '2022-01-22'
 modified: '2024-12-11'
+cardSummary: 성공 경험이 쌓일수록 동기 수준이 올라가서 보다 어려운 과제의 지속도 가능해진다는 논리임.
 noteType: 문헌 메모
 ---
 

@@ -3,6 +3,9 @@ title: 주의의 효율적 배분을 통해 창의적 사고를 촉진하는 세
 publish: true
 created: '2024-12-11'
 modified: '2024-12-11'
+cardSummary: >-
+  To-do list를 비롯한 체크리스트 사용이 보편화돼 있고, 이와 관련된 어플도 많습니다. 저도 여러 To-do list를 써보다가
+  마이크로소프트에서 무료로 제공하는 To Do 어플에 정착하여 사용 중입니다.
 noteType: 의견
 ---
 

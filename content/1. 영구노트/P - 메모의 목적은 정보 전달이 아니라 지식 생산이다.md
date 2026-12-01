@@ -3,6 +3,7 @@ title: 메모의 목적은 정보 전달이 아니라 지식 생산이다
 publish: true
 created: '2022-03-15'
 modified: '2024-12-11'
+cardSummary: 궁극적으로 메모는 글쓰기를 가능케 하는 지적 생산의 도구이다.
 noteType: 문헌 메모
 ---
 

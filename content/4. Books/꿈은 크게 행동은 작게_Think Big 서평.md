@@ -2,6 +2,10 @@
 publish: true
 created: '2024-12-11'
 modified: '2024-12-11'
+cardSummary: >-
+  Small changes that are actioned regularly have disproportionate effects on our
+  life outcomes. 주기적으로 실천하는 작은 행동이 우리 인생 여정의 성과에 엄청난 영향을 미친다. - Think Big 본문에서
+  발췌
 noteType: 책
 ---
 >Small changes that are actioned regularly have disproportionate effects on our life outcomes. 주기적으로 실천하는 작은 행동이 우리 인생 여정의 성과에 엄청난 영향을 미친다. - Think Big 본문에서 발췌

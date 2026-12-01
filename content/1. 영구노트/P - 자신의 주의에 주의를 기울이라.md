@@ -3,6 +3,7 @@ title: 자신의 주의에 주의를 기울이라
 publish: true
 created: '2022-09-14'
 modified: '2024-12-11'
+cardSummary: 주의를 산만하게 하는 것은 시대를 불문하고 있어 왔다는 것. 마음챙김이라는 2000년 전 솔루션이 현재도 유효한 이유임.
 noteType: 문헌 메모
 ---
 

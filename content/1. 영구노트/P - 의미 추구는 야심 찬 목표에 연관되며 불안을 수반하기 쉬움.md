@@ -3,6 +3,7 @@ publish: true
 created: '2023-07-13'
 modified: '2024-12-11'
 title: 의미 추구는 야심 찬 목표에 연관되며 불안을 수반하기 쉬움
+cardSummary: 불확실성이 큰 상담 직무에서 불안을 경험하는 것은 어찌 보면 자연스러운 일
 noteType: 문헌 메모
 ---
 

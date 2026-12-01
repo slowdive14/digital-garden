@@ -3,6 +3,7 @@ title: 우리의 믿음은 현실이 아니다
 publish: true
 created: '2022-03-18'
 modified: '2024-12-11'
+cardSummary: 믿음이라는 게 한 사람의 자아개념과도 밀접하게 연관이 돼 있어서 누구나 틀린 것을 인정하기 어렵다는 내용이 이어짐.
 noteType: 문헌 메모
 ---
 

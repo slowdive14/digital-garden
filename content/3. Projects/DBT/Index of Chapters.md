@@ -5,6 +5,7 @@ created: '2024-12-11'
 modified: '2024-12-11'
 tags:
   - MOC
+cardSummary: CHAPTER 8 Dialectical Dilemmas and Secondary Targets
 noteType: 프로젝트
 ---
 

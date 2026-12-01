@@ -3,6 +3,7 @@ publish: true
 created: '2022-12-08'
 modified: '2024-12-11'
 title: 성공에 대한 아무 보장이 없을 때조차 꾸준히 노력
+cardSummary: 설령 원하는 목표에 다다르지 못한다 하더라도 매일 노력함으로써 후회는 없도록.
 noteType: 문헌 메모
 ---
 

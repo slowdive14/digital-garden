@@ -3,6 +3,7 @@ title: 최선을 다하되 아주 많이 실패할 가능성도 있음을 늘 �
 publish: true
 created: '2022-07-04'
 modified: '2024-12-11'
+cardSummary: 덧붙여 성공이 중요한 게 아니라 실패에 어떻게 대처하는지가 중요.
 noteType: 문헌 메모
 ---
 

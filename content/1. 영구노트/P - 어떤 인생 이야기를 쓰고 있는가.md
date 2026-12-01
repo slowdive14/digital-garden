@@ -3,6 +3,7 @@ publish: true
 created: '2022-06-16'
 modified: '2024-12-11'
 title: 어떤 인생 이야기를 쓰고 있는가
+cardSummary: '객관적인 사실이 중요한 게 아니라 그 사실을 어떤 이야기로 엮어내는지가 중요하고, 그게 바로 삶이다.'
 noteType: 문헌 메모
 ---
 

@@ -3,6 +3,7 @@ publish: true
 created: '2022-05-06'
 modified: '2024-12-11'
 title: 불확실성을 받아들일수록 걱정도 줄어듦
+cardSummary: 예측하려는 욕구가 강할수록 불확실성을 받아들이기 어려워지고 걱정이 커짐.
 noteType: 문헌 메모
 ---
 

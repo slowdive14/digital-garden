@@ -3,6 +3,7 @@ publish: true
 created: '2023-03-10'
 modified: '2024-12-11'
 title: 자기의심과 비판을 견뎌낼 수 있어야 유능해짐
+cardSummary: 이런 것에서 자유로운 사람은 없다는 고통의 보편성을 되새겨야 함.
 noteType: 문헌 메모
 ---
 

@@ -3,6 +3,7 @@ publish: true
 created: '2022-09-07'
 modified: '2024-12-11'
 title: 자아고갈은 실제적인 것이라기보다 우리의 믿음이 반영된 현상일 수 있음
+cardSummary: 바우마이스터도 이 생각을 어느 정도 했음
 noteType: 문헌 메모
 ---
 

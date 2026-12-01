@@ -3,6 +3,7 @@ publish: true
 created: '2023-03-30'
 modified: '2024-12-11'
 title: 자기비판은 통증에 연관된 뇌 부위를 활성화
+cardSummary: 더 많은 스트레스 -> 더 빈번하고 큰 통증
 noteType: 문헌 메모
 ---
 

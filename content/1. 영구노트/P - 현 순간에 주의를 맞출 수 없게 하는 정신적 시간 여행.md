@@ -3,6 +3,12 @@ title: 현 순간에 주의를 맞출 수 없게 하는 정신적 시간 여행
 publish: true
 created: '2022-09-25'
 modified: '2024-12-11'
+cardSummary: >-
+  One of the biggest culprits? Mental time travel. We do it all the time. We do
+  it seamlessly. And we do it even more under stress. Under stress, our
+  attention gets yanked into the past by a memory, where we get stuck in a
+  ruminative loop. Or we may get launched into the future by a worry, leading us
+  to catastrophize on an endless number of doomsday scenarios.
 noteType: 문헌 메모
 ---
 

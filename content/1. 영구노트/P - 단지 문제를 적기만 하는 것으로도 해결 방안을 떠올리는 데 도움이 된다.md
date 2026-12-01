@@ -3,6 +3,7 @@ publish: true
 created: '2022-03-12'
 modified: '2024-12-11'
 title: 단지 문제를 적기만 하는 것으로도 해결 방안을 떠올리는 데 도움이 된다
+cardSummary: '"Awareness is often enough to motivate change.'
 noteType: 문헌 메모
 ---
 

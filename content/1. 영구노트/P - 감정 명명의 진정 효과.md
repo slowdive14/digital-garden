@@ -3,6 +3,7 @@ publish: true
 created: '2023-01-26'
 modified: '2024-12-11'
 title: 감정 명명의 진정 효과
+cardSummary: 마음챙김 명상의 유익 중 하나 -> 감정 명명을 통해 과도한 편도체 활동을 완화시킴
 noteType: 문헌 메모
 ---
 

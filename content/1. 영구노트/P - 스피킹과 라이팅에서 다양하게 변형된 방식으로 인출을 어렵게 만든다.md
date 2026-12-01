@@ -3,6 +3,7 @@ publish: true
 created: '2022-04-26'
 modified: '2024-12-11'
 title: 스피킹과 라이팅에서 다양하게 변형된 방식으로 인출을 어렵게 만든다
+cardSummary: 쉽게 인출하면 쉽게 잊어버리고 어렵게 인출하면 잊는 것이 어렵다.
 noteType: 문헌 메모
 ---
 

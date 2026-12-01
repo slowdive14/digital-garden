@@ -3,6 +3,7 @@ publish: true
 created: '2022-11-29'
 modified: '2024-12-11'
 title: 콘텐츠 사업자라면 매일 한 개의 포스팅
+cardSummary: 김민식 피디가 매일 1편의 포스팅을 올리는 이유
 noteType: 문헌 메모
 ---
 

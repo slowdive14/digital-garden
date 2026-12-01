@@ -3,6 +3,7 @@ publish: true
 created: '2022-06-22'
 modified: '2024-12-11'
 title: 메타인지로서의 메모
+cardSummary: 자기노트 쓰기는 자신의 껍데기를 벗어버리고 적나라한 실존과 마주하는 행위라고도 말함.
 noteType: 문헌 메모
 ---
 

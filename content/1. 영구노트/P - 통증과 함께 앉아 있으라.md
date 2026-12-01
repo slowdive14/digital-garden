@@ -3,6 +3,7 @@ publish: true
 created: '2023-04-12'
 modified: '2024-12-11'
 title: 통증과 함께 앉아 있으라
+cardSummary: 영화관에서 써먹을 수 있는 마인드셋
 noteType: 문헌 메모
 ---
 

@@ -3,6 +3,7 @@ title: 좀 못나 보여도 괜찮아
 publish: true
 created: '2022-07-12'
 modified: '2024-12-11'
+cardSummary: 스스로의 바보같은 모습을 수용하라는 조언. 영어로 말하다 보면 그런 순간이 부지기수로 찾아옴.
 noteType: 문헌 메모
 ---
 

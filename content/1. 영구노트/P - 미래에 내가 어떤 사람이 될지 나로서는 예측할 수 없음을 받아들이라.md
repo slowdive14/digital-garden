@@ -3,6 +3,7 @@ publish: true
 created: '2022-10-07'
 modified: '2024-12-11'
 title: 미래에 내가 어떤 사람이 될지 나로서는 예측할 수 없음을 받아들이라
+cardSummary: 예측할 수 없지만 원하는 미래 자기 모습에 부합하는 행동을 할 수는 있다.
 noteType: 문헌 메모
 ---
 

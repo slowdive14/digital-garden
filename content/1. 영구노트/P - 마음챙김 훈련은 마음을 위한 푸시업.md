@@ -3,6 +3,9 @@ title: 마음챙김 훈련은 마음을 위한 푸시업
 publish: true
 created: '2022-09-14'
 modified: '2024-12-11'
+cardSummary: >-
+  "How can we make it work better?" 이 책의 핵심 질문. 어떻게 하면 주의력을 더 효율적으로 활용할 수 있으냐 하는
+  것.
 noteType: 문헌 메모
 ---
 

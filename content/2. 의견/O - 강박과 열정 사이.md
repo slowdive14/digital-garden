@@ -3,6 +3,7 @@ title: 강박과 열정 사이
 publish: true
 created: '2024-12-11'
 modified: '2024-12-11'
+cardSummary: '어떤 영역에서든 탁월한 성과를 거두고 싶다면 현재의 능력 수준을 넘어서기 위해 분투해야 한다.[^1]'
 noteType: 의견
 ---
 

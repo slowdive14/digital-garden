@@ -3,6 +3,9 @@ title: CHAPTER 9 Case Conceptualization in DBT
 publish: true
 created: '2022-03-18'
 modified: '2024-12-11'
+cardSummary: >-
+  Unlike some models, DBT therapists do not actually “conceptualize the case,”
+  they conceptualize the variables that maintain a given target behavior.
 noteType: 프로젝트
 ---
 

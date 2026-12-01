@@ -3,6 +3,7 @@ title: 지식체계 구축이라는 목적은 모든 경험을 학습의 기회�
 publish: true
 created: '2022-03-24'
 modified: '2024-12-11'
+cardSummary: 이 경험이 내게 의미하는 바가 무엇인가? 특히 내가 기존에 지녔던 생각과 어떤 관련성을 갖는가?
 noteType: 문헌 메모
 ---
 

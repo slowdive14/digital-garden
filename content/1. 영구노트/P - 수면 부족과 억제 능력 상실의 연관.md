@@ -3,6 +3,7 @@ publish: true
 created: '2022-09-04'
 modified: '2024-12-11'
 title: 수면 부족과 억제 능력 상실의 연관
+cardSummary: 잠이 부족하면 대뇌가 변연계를 조절하기 어려워진다는 것.
 noteType: 문헌 메모
 ---
 

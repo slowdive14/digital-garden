@@ -3,6 +3,7 @@ title: 듣는 귀를 지닌 수도사처럼
 publish: true
 created: '2024-12-11'
 modified: '2024-12-11'
+cardSummary: 상황이 불확실할수록 삶이 내게 반복적으로 건내는 얘기를 들을 수 있는 귀가 필요하다.
 noteType: 의견
 ---
 

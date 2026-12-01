@@ -3,6 +3,7 @@ publish: true
 created: '2022-12-12'
 modified: '2024-12-11'
 title: 꾸준히 오래 하는 사람이 살아남는다
+cardSummary: 수많은 팟캐스트가 동일선상에서 출발해도 그 중 대부분은 6개월을 넘기지 못함.
 noteType: 문헌 메모
 ---
 

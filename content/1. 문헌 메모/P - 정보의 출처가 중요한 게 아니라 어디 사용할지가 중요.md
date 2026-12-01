@@ -2,6 +2,7 @@
 title: 정보의 출처가 중요한 게 아니라 어디 사용할지가 중요
 publish: true
 created: '2022-07-25'
+cardSummary: 정보가 본래 어떤 맥락에 놓여 있었는지보다 내가 어떤 새로운 맥락에서 재사용하느냐가 더 중요함.
 modified: '2026-11-28'
 noteType: 문헌 메모
 ---

@@ -3,6 +3,7 @@ title: 끈기는 실패를 유용한 정보로 만든다
 publish: true
 created: '2022-04-29'
 modified: '2024-12-11'
+cardSummary: 실패해도 계속 목표를 향해 걸어갈 수 있는 꾸준함이 최고로 효율적인 공부 방식이다.
 noteType: 문헌 메모
 ---
 

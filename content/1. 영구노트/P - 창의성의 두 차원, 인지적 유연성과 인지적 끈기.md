@@ -3,6 +3,7 @@ title: '창의성의 두 차원, 인지적 유연성과 인지적 끈기'
 publish: true
 created: '2022-04-18'
 modified: '2024-12-11'
+cardSummary: 창의적이라는 것은 인지적 유연성뿐만 아니라 목표를 달성하고자 하는 끈기를 요구한다.
 noteType: 문헌 메모
 ---
 

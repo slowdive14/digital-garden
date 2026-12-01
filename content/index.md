@@ -2,6 +2,7 @@
 title: 잔향의 마음 로그
 description: '심리치료와 글쓰기, 그리고 마음에 관해 읽고 생각한 것들을 천천히 가꿔 가는 디지털 가든입니다.'
 publish: true
+cardSummary: DIGITAL GARDEN · SINCE 2022
 ---
 
 <div class="garden-hero">

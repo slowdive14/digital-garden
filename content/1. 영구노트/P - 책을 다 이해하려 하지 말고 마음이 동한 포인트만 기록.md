@@ -3,6 +3,7 @@ publish: true
 created: '2023-05-01'
 modified: '2024-12-11'
 title: 책을 다 이해하려 하지 말고 마음이 동한 포인트만 기록
+cardSummary: 책과 어떤 포인트에서 교감했는지가 명확해야 책의 디테일도 더 잘 기억
 noteType: 문헌 메모
 ---
 

@@ -3,6 +3,7 @@ publish: true
 created: '2023-04-21'
 modified: '2024-12-11'
 title: 자유의 공간으로서의 세컨드 브레인
+cardSummary: 영어공부 하고 나면 마음이 편안하고 정리가 됨
 noteType: 문헌 메모
 ---
 

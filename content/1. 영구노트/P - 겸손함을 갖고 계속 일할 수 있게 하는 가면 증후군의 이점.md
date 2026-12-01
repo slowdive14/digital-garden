@@ -3,6 +3,18 @@ publish: true
 created: '2023-05-26'
 modified: '2024-12-11'
 title: 겸손함을 갖고 계속 일할 수 있게 하는 가면 증후군의 이점
+cardSummary: >-
+  You know, i went to nit o li, you know, like, i did all those things, but i
+  think thatit has had such negative other other aspects that i, i've come to
+  recognize that i can be successful without thinking that everyone's going to
+  think i'm a fraud, and that those skills still exist within me whether i think
+  i'm a fraud or not. And that i think it so much better if i just proceed
+  forward as if i'm not a fraud, because i think it'll be better for me a long
+  term. And thits reminds me of something my husband said to me when i was, am
+  trying to break out of my imposture sinderom. And he saidke, if you work as
+  hard for yourself as you do for others, you're going to be unstoppable. 사기꾼이
+  아니라고 생각하며 일하는 게 장기적으로는 더 낫다. 그리고 타인에게 하듯 자기에게 열성이면 누구도 범접할 수 없는 대단한 사람이 될 거라고
+  인터뷰이의 남편이 인터뷰이에게 말했다는 내용.
 noteType: 문헌 메모
 ---
 

@@ -3,6 +3,9 @@ title: 동기는 To-do 리스트를 만들고 데드라인을 설정한 결과�
 publish: true
 created: '2022-03-28'
 modified: '2024-12-11'
+cardSummary: >-
+  어떤 일을 하기로 마음 먹었다면 반드시 데드라인이 설정된 to-do list가 도출돼야 함. 동기는 모든 list의 달성 후에 생기는
+  결과물에 가까움.
 noteType: 문헌 메모
 ---
 

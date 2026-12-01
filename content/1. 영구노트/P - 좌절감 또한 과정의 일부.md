@@ -3,6 +3,7 @@ title: 좌절감 또한 과정의 일부
 publish: true
 created: '2022-05-06'
 modified: '2024-12-11'
+cardSummary: '다른 사람이 이해 못 한 것 같다면, 이해할 수 있게 다시 설명하면 됨.'
 noteType: 문헌 메모
 ---
 
