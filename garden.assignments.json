@@ -1965,8 +1965,26 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "P - 기록은 부끄럽지 않은 삶을 살겠다는 의지의 표명": {
+      "title": "기록은 부끄럽지 않은 삶을 살겠다는 의지의 표명",
+      "hubs": [
+        "메모와 지식관리",
+        "동기"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "Untitled": {
+      "title": "Untitled",
+      "hubs": [
+        "동기",
+        "메모와 지식관리"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-01T14:05:07.119Z"
+  "lastAutoClassified": "2026-12-02T06:55:28.953Z"
 }
