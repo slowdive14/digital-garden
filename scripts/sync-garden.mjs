@@ -433,6 +433,12 @@ function syncSource(source, state) {
       continue
     }
     const data = { ...parsed.data }
+    // A note still named "Untitled" (or "제목 없음") is a draft whose title is not
+    // set yet; publishing it puts a second copy online once it is renamed.
+    if (source.requireFlag !== false && /^(untitled|제목 없음)( \d+)?\.md$/i.test(path.basename(file))) {
+      if (isFlagged(data)) stats.untitled.push(`${source.path}/${relPosix}`)
+      continue
+    }
     if (source.requireFlag !== false && !isFlagged(data)) {
       stats.unflagged++
       continue
@@ -785,6 +791,7 @@ const state = {
     bySource: {},
     broken: [],
     duplicates: [],
+    untitled: [],
     missingAttachments: [],
     timing: [],
     topics: { applied: 0, review: 0, none: 0, unassigned: 0 },
@@ -835,6 +842,7 @@ for (const [src, n] of Object.entries(stats.bySource)) console.log(`  ${src}: ${
 console.log(`  걸린 시간: ${stats.timing.join(", ")}`)
 for (const file of stats.broken) console.warn(`  ! 머리말(frontmatter) 형식이 깨져 건너뜀: ${file}`)
 for (const name of stats.missingAttachments) console.warn(`  ! 첨부 파일을 찾지 못함: ${name}`)
+for (const f of stats.untitled) console.warn(`  ! 제목이 아직 Untitled라 올리지 않음: ${f}`)
 if (!DRY_RUN) {
   const t = stats.topics
   console.log(
