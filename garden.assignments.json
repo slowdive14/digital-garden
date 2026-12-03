@@ -1991,8 +1991,16 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "처리장치, 제어단어, 마이크로프로그램 제어기 관계": {
+      "title": "처리장치, 제어단어, 마이크로프로그램 제어기 관계",
+      "hubs": [
+        "컴퓨터 시스템"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-02T11:53:29.397Z"
+  "lastAutoClassified": "2026-12-03T14:07:40.396Z"
 }
