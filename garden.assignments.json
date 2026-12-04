@@ -1999,8 +1999,16 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "생존분석에서 위험률 대 위험비": {
+      "title": "생존분석에서 위험률 대 위험비",
+      "hubs": [
+        "통계와 데이터 분석"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-03T14:07:40.396Z"
+  "lastAutoClassified": "2026-12-04T14:06:30.192Z"
 }
