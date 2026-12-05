@@ -2007,8 +2007,16 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "컴퓨터구조 핵심개념 정립": {
+      "title": "컴퓨터구조 핵심개념 정립",
+      "hubs": [
+        "컴퓨터 시스템"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-04T14:06:30.192Z"
+  "lastAutoClassified": "2026-12-05T08:45:01.415Z"
 }

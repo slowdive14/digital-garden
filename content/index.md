@@ -19,6 +19,7 @@ cardSummary: DIGITAL GARDEN · SINCE 2022
 
 <!-- recent:start: 동기화할 때 실제 수정일 순으로 자동으로 채웁니다. 직접 고치지 마세요. -->
 
+- [[컴퓨터구조 핵심개념 정립|컴퓨터구조 핵심개념 정립]] <span class="recent-date">2026.12.05</span>
 - [[생존분석에서 위험률 대 위험비|생존분석에서 위험률 대 위험비]] <span class="recent-date">2026.12.04</span>
 - [[처리장치, 제어단어, 마이크로프로그램 제어기 관계|처리장치, 제어단어, 마이크로프로그램 제어기 관계]] <span class="recent-date">2026.12.03</span>
 - [[반정형 데이터 분석 과정|반정형 데이터 분석 과정]] <span class="recent-date">2026.12.02</span>
@@ -26,7 +27,6 @@ cardSummary: DIGITAL GARDEN · SINCE 2022
 - [[P - 스스로 판단하고자 할 때 기록은 유용한 도구가 된다|스스로 판단하고자 할 때 기록은 유용한 도구가 된다]] <span class="recent-date">2026.12.01</span>
 - [[자료구조와 데이터베이스 개념 차이|자료구조와 데이터베이스 개념 차이]] <span class="recent-date">2026.11.30</span>
 - [[P - 오늘의 경험이 내일의 나를 변화시킨다|오늘의 경험이 내일의 나를 변화시킨다]] <span class="recent-date">2026.11.30</span>
-- [[메모리 인터리빙|메모리 인터리빙]] <span class="recent-date">2026.11.30</span>
 
 <!-- recent:end -->
 
