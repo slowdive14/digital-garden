@@ -2023,8 +2023,32 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "두 그룹 비교 검정 고르기": {
+      "title": "두 그룹 비교 검정 고르기",
+      "hubs": [
+        "통계와 데이터 분석"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "선형회귀 제곱합과 결정계수": {
+      "title": "선형회귀 제곱합과 결정계수",
+      "hubs": [
+        "통계와 데이터 분석"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "윌콕슨 순위합 검정": {
+      "title": "윌콕슨 순위합 검정",
+      "hubs": [
+        "통계와 데이터 분석"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-05T11:09:45.412Z"
+  "lastAutoClassified": "2026-12-05T23:25:40.399Z"
 }
