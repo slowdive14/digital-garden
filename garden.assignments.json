@@ -2015,8 +2015,16 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "처리장치 MUX와 제어장치 MUX 차이": {
+      "title": "처리장치 MUX와 제어장치 MUX 차이",
+      "hubs": [
+        "컴퓨터 시스템"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-05T08:45:01.415Z"
+  "lastAutoClassified": "2026-12-05T11:09:45.412Z"
 }
