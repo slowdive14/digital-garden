@@ -286,6 +286,27 @@ function sharedAttachments() {
   return sharedIndex
 }
 
+// Last resort, like Obsidian itself: an embedded image may sit in any vault
+// folder (garden.sync.json → attachmentSearchRoots). Indexed only when a note
+// embeds a file the places above lack, and blocked folders (private and
+// counselling folders in garden.local.json) are never searched.
+let vaultIndex
+function vaultAttachments() {
+  if (!vaultIndex) {
+    vaultIndex = new Map()
+    const blocked = new Set(config.blockedPathSegments)
+    for (const dir of config.attachmentSearchRoots ?? []) {
+      const root = path.resolve(ROOT, dir)
+      const isBlocked = (rel) => hasBlockedSegment(rel, blocked)
+      for (const file of walk(root, isBlocked)) {
+        const name = path.basename(file)
+        if (ATTACHMENT_EXT.test(name) && !vaultIndex.has(name)) vaultIndex.set(name, file)
+      }
+    }
+  }
+  return vaultIndex
+}
+
 // One sentence for the share card (custom/ogCard.tsx reads frontmatter
 // `cardSummary`): words the note's author wrote, never table cells run together.
 // First the template's own summary sections, then the first prose or quote line;
@@ -537,7 +558,7 @@ function syncSource(source, state) {
   // attachments in one vault folder (garden.sync.json → attachmentDirs), so
   // look there too when the note's own folder does not have the file.
   for (const name of wanted) {
-    const src = attachments.get(name) ?? sharedAttachments().get(name)
+    const src = attachments.get(name) ?? sharedAttachments().get(name) ?? vaultAttachments().get(name)
     if (!src) {
       stats.missingAttachments.push(name)
       continue
