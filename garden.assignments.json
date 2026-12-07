@@ -2047,8 +2047,16 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "P - 하이데거의 염려하는 존재로서의 인간": {
+      "title": "하이데거의 염려하는 존재로서의 인간",
+      "hubs": [
+        "행복과 의미"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-05T23:25:40.399Z"
+  "lastAutoClassified": "2026-12-07T14:24:16.044Z"
 }

@@ -19,6 +19,7 @@ cardSummary: DIGITAL GARDEN · SINCE 2022
 
 <!-- recent:start: 동기화할 때 실제 수정일 순으로 자동으로 채웁니다. 직접 고치지 마세요. -->
 
+- [[P - 하이데거의 염려하는 존재로서의 인간|하이데거의 염려하는 존재로서의 인간]] <span class="recent-date">2026.12.07</span>
 - [[P - 기록은 부끄럽지 않은 삶을 살겠다는 의지의 표명|기록은 부끄럽지 않은 삶을 살겠다는 의지의 표명]] <span class="recent-date">2026.12.06</span>
 - [[컴퓨터구조 핵심개념 정립|컴퓨터구조 핵심개념 정립]] <span class="recent-date">2026.12.06</span>
 - [[윌콕슨 순위합 검정|윌콕슨 순위합 검정]] <span class="recent-date">2026.12.05</span>
@@ -26,7 +27,6 @@ cardSummary: DIGITAL GARDEN · SINCE 2022
 - [[선형회귀 제곱합과 결정계수|선형회귀 제곱합과 결정계수]] <span class="recent-date">2026.12.05</span>
 - [[처리장치 MUX와 제어장치 MUX 차이|처리장치 MUX와 제어장치 MUX 차이]] <span class="recent-date">2026.12.05</span>
 - [[생존분석에서 위험률 대 위험비|생존분석에서 위험률 대 위험비]] <span class="recent-date">2026.12.04</span>
-- [[처리장치, 제어단어, 마이크로프로그램 제어기 관계|처리장치, 제어단어, 마이크로프로그램 제어기 관계]] <span class="recent-date">2026.12.03</span>
 
 <!-- recent:end -->
 
