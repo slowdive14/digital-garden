@@ -2099,8 +2099,17 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "P - 나약함의 절망 대 반항의 절망, 키르케고르": {
+      "title": "나약함의 절망 대 반항의 절망, 키르케고르",
+      "hubs": [
+        "수용",
+        "행복과 의미"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-09T05:56:13.349Z"
+  "lastAutoClassified": "2026-12-09T08:56:33.085Z"
 }
