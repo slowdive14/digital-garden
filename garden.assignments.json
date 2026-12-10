@@ -2125,8 +2125,17 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "P - 수용전념치료와 카뮈의 반항의 차이": {
+      "title": "수용전념치료와 카뮈의 반항의 차이",
+      "hubs": [
+        "치료 이론",
+        "수용"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-10T05:13:10.074Z"
+  "lastAutoClassified": "2026-12-10T05:46:49.596Z"
 }
