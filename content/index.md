@@ -19,14 +19,14 @@ cardSummary: DIGITAL GARDEN · SINCE 2022
 
 <!-- recent:start: 동기화할 때 실제 수정일 순으로 자동으로 채웁니다. 직접 고치지 마세요. -->
 
+- [[승자 트리 vs 패자 트리|승자 트리 vs 패자 트리]] <span class="recent-date">2026.12.10</span>
+- [[P - 기대하지 않을 때 행동이 자유롭다|기대하지 않을 때 행동이 자유롭다]] <span class="recent-date">2026.12.10</span>
 - [[P - 나약함의 절망 대 반항의 절망, 키르케고르|나약함의 절망 대 반항의 절망, 키르케고르]] <span class="recent-date">2026.12.09</span>
 - [[Series와 DataFrame|Series와 DataFrame]] <span class="recent-date">2026.12.09</span>
 - [[P - 카뮈가 말하는 반항의 의미|카뮈가 말하는 반항의 의미]] <span class="recent-date">2026.12.09</span>
 - [[데이터 분석을 위한 오픈소스 라이브러리|데이터 분석을 위한 오픈소스 라이브러리]] <span class="recent-date">2026.12.08</span>
 - [[데이터 전처리 다섯 단계|데이터 전처리 다섯 단계]] <span class="recent-date">2026.12.08</span>
 - [[레드 블랙 트리|레드 블랙 트리]] <span class="recent-date">2026.12.07</span>
-- [[P - 하이데거의 염려하는 존재로서의 인간|하이데거의 염려하는 존재로서의 인간]] <span class="recent-date">2026.12.07</span>
-- [[P - 기록은 부끄럽지 않은 삶을 살겠다는 의지의 표명|기록은 부끄럽지 않은 삶을 살겠다는 의지의 표명]] <span class="recent-date">2026.12.06</span>
 
 <!-- recent:end -->
 

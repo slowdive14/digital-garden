@@ -2108,8 +2108,25 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "P - 기대하지 않을 때 행동이 자유롭다": {
+      "title": "기대하지 않을 때 행동이 자유롭다",
+      "hubs": [
+        "수용",
+        "마인드셋"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "승자 트리 vs 패자 트리": {
+      "title": "승자 트리 vs 패자 트리",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-09T08:56:33.085Z"
+  "lastAutoClassified": "2026-12-10T05:13:10.074Z"
 }
