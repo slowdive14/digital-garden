@@ -2134,8 +2134,17 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "P - 고난을 돌파하는 힘을 지닌 생각의 기록": {
+      "title": "고난을 돌파하는 힘을 지닌 생각의 기록",
+      "hubs": [
+        "마음을 돌보는 글쓰기",
+        "대처"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-10T05:46:49.596Z"
+  "lastAutoClassified": "2026-12-12T14:01:03.683Z"
 }
