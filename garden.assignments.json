@@ -2143,8 +2143,24 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "m원 탐색 트리": {
+      "title": "m원 탐색 트리",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "원형 큐 삽입과 삭제": {
+      "title": "원형 큐 삽입과 삭제",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-12T14:01:03.683Z"
+  "lastAutoClassified": "2026-12-12T16:41:37.186Z"
 }
