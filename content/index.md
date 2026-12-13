@@ -19,6 +19,7 @@ cardSummary: DIGITAL GARDEN · SINCE 2022
 
 <!-- recent:start: 동기화할 때 실제 수정일 순으로 자동으로 채웁니다. 직접 고치지 마세요. -->
 
+- [[이중 연결 리스트 삽입|이중 연결 리스트 삽입]] <span class="recent-date">2026.12.13</span>
 - [[m원 탐색 트리|m원 탐색 트리]] <span class="recent-date">2026.12.13</span>
 - [[원형 큐 삽입과 삭제|원형 큐 삽입과 삭제]] <span class="recent-date">2026.12.13</span>
 - [[P - 고난을 돌파하는 힘을 지닌 생각의 기록|고난을 돌파하는 힘을 지닌 생각의 기록]] <span class="recent-date">2026.12.12</span>
@@ -26,7 +27,6 @@ cardSummary: DIGITAL GARDEN · SINCE 2022
 - [[P - 기대하지 않을 때 행동이 자유롭다|기대하지 않을 때 행동이 자유롭다]] <span class="recent-date">2026.12.10</span>
 - [[승자 트리 vs 패자 트리|승자 트리 vs 패자 트리]] <span class="recent-date">2026.12.10</span>
 - [[P - 나약함의 절망 대 반항의 절망, 키르케고르|나약함의 절망 대 반항의 절망, 키르케고르]] <span class="recent-date">2026.12.09</span>
-- [[Series와 DataFrame|Series와 DataFrame]] <span class="recent-date">2026.12.09</span>
 
 <!-- recent:end -->
 
