@@ -54,6 +54,14 @@ function walk(dir) {
 // Marks a link whose note is on the garden (stripped from the site by sync-garden).
 const MARK = "🌱"
 
+// These edits are bookkeeping, not writing: keep the note's modified time so the
+// garden's "최근에 수정한 글" and dates do not jump to today.
+function writeKeepingTime(file, text) {
+  const { atime, mtime } = fs.statSync(file)
+  fs.writeFileSync(file, text)
+  fs.utimesSync(file, atime, mtime)
+}
+
 const displayTitle = (name) => name.replace(/^[A-Z]\s*-\s+/, "").trim()
 const isPublished = (data) => data.publish === true || data["dg-publish"] === true
 
@@ -139,7 +147,7 @@ async function main() {
         }
       }
       if (changed) {
-        fs.writeFileSync(n.file, lines.join(eol))
+        writeKeepingTime(n.file, lines.join(eol))
         console.log(`  ~ ${n.title}: 가든 표시(${MARK}) 갱신`)
       }
     }
@@ -204,7 +212,7 @@ async function main() {
     const backup = path.join(ROOT, ".garden", "backup", `link-${stamp}`, path.basename(note.file))
     fs.mkdirSync(path.dirname(backup), { recursive: true })
     if (!fs.existsSync(backup)) fs.writeFileSync(backup, note.raw)
-    fs.writeFileSync(note.file, out)
+    writeKeepingTime(note.file, out)
     state[note.file] = { at: new Date().toISOString(), model, links: picks.map((p) => p.name) }
     fs.mkdirSync(path.dirname(stateFile), { recursive: true })
     fs.writeFileSync(stateFile, JSON.stringify(state, null, 2) + "\n")
