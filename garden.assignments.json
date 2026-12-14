@@ -2175,8 +2175,35 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "p - 까뮈의 반항이 야기하는 긴장은 애도나 ACT의 수용과 비슷한 면도": {
+      "title": "p - 까뮈의 반항이 야기하는 긴장은 애도나 ACT의 수용과 비슷한 면도",
+      "hubs": [
+        "수용",
+        "치료 이론"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "P - 미래의 성과를 기대하지 않고 그저 하고자 한 일을 하는 불모의 삶": {
+      "title": "미래의 성과를 기대하지 않고 그저 하고자 한 일을 하는 불모의 삶",
+      "hubs": [
+        "수용",
+        "마인드셋"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "P - 일의 결과에 종속되지 않는 매일의 자기극복": {
+      "title": "일의 결과에 종속되지 않는 매일의 자기극복",
+      "hubs": [
+        "인내",
+        "마인드셋"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-14T02:37:07.654Z"
+  "lastAutoClassified": "2026-12-14T12:11:09.868Z"
 }
