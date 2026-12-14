@@ -2167,8 +2167,16 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "Day01_01.1-01.2 파이썬과 프로그래밍 이해하기": {
+      "title": "Day01_01.1-01.2 파이썬과 프로그래밍 이해하기",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-13T14:01:36.388Z"
+  "lastAutoClassified": "2026-12-14T02:36:32.102Z"
 }

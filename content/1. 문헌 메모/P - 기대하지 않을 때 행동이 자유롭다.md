@@ -2,7 +2,7 @@
 publish: true
 created: '2026-12-10'
 cardSummary: 희망과 미래는 때로는 오늘을 담보 삼는다.
-modified: '2026-12-10'
+modified: '2026-12-14'
 noteType: 문헌 메모
 title: 기대하지 않을 때 행동이 자유롭다
 ---

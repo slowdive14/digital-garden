@@ -2,7 +2,7 @@
 publish: true
 created: '2026-12-02'
 cardSummary: 투두리스트를 오전에 쓰는 행위 자체가 그날 하루를 허투루 보내지 않겠다는 다짐이기도 하다.
-modified: '2026-12-06'
+modified: '2026-12-14'
 noteType: 문헌 메모
 title: 기록은 부끄럽지 않은 삶을 살겠다는 의지의 표명
 ---
