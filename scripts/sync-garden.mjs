@@ -271,6 +271,32 @@ function normalizeBody(body, data, fileTitle) {
   return out
 }
 
+// Obsidian shows a property written twice (e.g. `publish: true` on two lines)
+// without complaint, but YAML rejects the duplicate key. Keep the last one.
+function parseNote(text) {
+  try {
+    return matter(text)
+  } catch (err) {
+    if (!/duplicated mapping key/i.test(String(err?.message))) throw err
+    const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---/)
+    if (!m) throw err
+    const lines = m[1].split(/\r?\n/)
+    const lastAt = new Map()
+    lines.forEach((l, i) => {
+      const key = l.match(/^([^\s#:][^:]*):/)?.[1]
+      if (key) lastAt.set(key, i)
+    })
+    const kept = []
+    let skip = false
+    lines.forEach((l, i) => {
+      const key = l.match(/^([^\s#:][^:]*):/)?.[1]
+      if (key) skip = lastAt.get(key) !== i
+      if (!skip) kept.push(l)
+    })
+    return matter(text.replace(m[1], kept.join("\n")))
+  }
+}
+
 let sharedIndex
 function sharedAttachments() {
   if (!sharedIndex) {
@@ -448,7 +474,7 @@ function syncSource(source, state) {
     const stat = fs.statSync(file)
     let parsed
     try {
-      parsed = matter(fs.readFileSync(file, "utf8"))
+      parsed = parseNote(fs.readFileSync(file, "utf8"))
     } catch {
       stats.broken.push(`${source.path}/${relPosix}`)
       continue
