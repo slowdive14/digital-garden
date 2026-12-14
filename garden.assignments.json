@@ -2202,8 +2202,17 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "P - 까뮈의 반항이 야기하는 긴장은 애도나 ACT의 수용과 비슷한 면도": {
+      "title": "까뮈의 반항이 야기하는 긴장은 애도나 ACT의 수용과 비슷한 면도",
+      "hubs": [
+        "수용",
+        "치료 이론"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-14T12:11:09.868Z"
+  "lastAutoClassified": "2026-12-14T12:17:38.954Z"
 }
