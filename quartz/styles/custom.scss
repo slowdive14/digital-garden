@@ -167,6 +167,19 @@ body[data-slug="index"] {
   }
 
   // Recently modified notes as a plain list with hairlines.
+  .recent-kind {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0.05rem 0.5rem;
+    border: 1px solid var(--lightgray);
+    border-radius: 999px;
+    color: var(--darkgray);
+    font-size: 0.72rem;
+    font-weight: 400;
+    vertical-align: 0.1em;
+    white-space: nowrap;
+  }
+
   .recent-date {
     margin-left: 0.5rem;
     color: var(--gray);

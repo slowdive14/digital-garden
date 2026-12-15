@@ -44,7 +44,8 @@ const topicsConfig = readJson(path.join(ROOT, "garden.topics.json"))
 const retiredHubs = new Set(topicsConfig.retiredHubs ?? [])
 
 // "P - title", "O - title", "DI - title": note-type prefixes used in the vault.
-const PREFIX = /^([A-Z]{1,3})\s*-\s+(.+)$/
+// A lowercase single letter ("p - ") is the same prefix typed without Shift.
+const PREFIX = /^([A-Z]{1,3}|[a-z])\s*-\s+(.+)$/
 
 const contentDir = path.resolve(ROOT, config.contentDir ?? "content")
 if (!contentDir.startsWith(ROOT + path.sep)) {
@@ -344,7 +345,7 @@ function plainLine(line) {
     .replace(/^\s*(?:[-*+]|\d+\.)\s+/, "")
     .replace(/!\[\[[^\]]*\]\]|!\[[^\]]*\]\([^)]*\)/g, "")
     .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, "$2")
-    .replace(/\[\[([^\]]+)\]\]/g, (_, t) => t.replace(/^[A-Z]\s*-\s+/, "").split("#")[0])
+    .replace(/\[\[([^\]]+)\]\]/g, (_, t) => t.replace(/^[A-Za-z]\s*-\s+/, "").split("#")[0])
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/[*_`~=]{1,3}/g, "")
     .replace(/<[^>]+>/g, "")
@@ -559,7 +560,7 @@ function syncSource(source, state) {
         if (fileTimes) stamps.push(stat.mtimeMs)
         if (stamps.length) {
           const when = new Date(Math.max(...stamps))
-          state.recent.push({ name: fileBase, title: String(data.title ?? fileBase), when })
+          state.recent.push({ name: fileBase, title: String(data.title ?? fileBase), kind: data.noteType, when })
           state.dates.set(fileBase, when)
         }
       } else {
@@ -775,7 +776,10 @@ function writeRecentSection(recent, limit = 8) {
   const md = [...recent]
     .sort((a, b) => b.when - a.when)
     .slice(0, limit)
-    .map((r) => `- [[${r.name}|${aliasText(r.title)}]] <span class="recent-date">${fmt(r.when)}</span>`)
+    .map((r) => {
+      const kind = r.kind ? ` <span class="recent-kind">${r.kind}</span>` : ""
+      return `- [[${r.name}|${aliasText(r.title)}]]${kind} <span class="recent-date">${fmt(r.when)}</span>`
+    })
     .join("\n")
   fs.writeFileSync(index, text.replace(re, (_, start, end) => `${start}\n\n${md}\n\n${end}`))
 }
