@@ -19,6 +19,7 @@ cardSummary: DIGITAL GARDEN · SINCE 2022
 
 <!-- recent:start: 동기화할 때 실제 수정일 순으로 자동으로 채웁니다. 직접 고치지 마세요. -->
 
+- [[P - 설명하는 신앙과 곁에 있는 신앙|설명하는 신앙과 곁에 있는 신앙]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.16</span>
 - [[배낭 문제|배낭 문제]] <span class="recent-kind">CS·통계 메모</span> <span class="recent-date">2026.12.15</span>
 - [[P - 일의 결과에 종속되지 않는 매일의 자기극복|일의 결과에 종속되지 않는 매일의 자기극복]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.14</span>
 - [[P - 까뮈의 반항이 야기하는 긴장은 애도나 ACT의 수용과 비슷한 면도|까뮈의 반항이 야기하는 긴장은 애도나 ACT의 수용과 비슷한 면도]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.14</span>
@@ -26,7 +27,6 @@ cardSummary: DIGITAL GARDEN · SINCE 2022
 - [[Day01_01.1-01.2 파이썬과 프로그래밍 이해하기|Day01_01.1-01.2 파이썬과 프로그래밍 이해하기]] <span class="recent-kind">CS·통계 메모</span> <span class="recent-date">2026.12.14</span>
 - [[이중 연결 리스트 삽입|이중 연결 리스트 삽입]] <span class="recent-kind">CS·통계 메모</span> <span class="recent-date">2026.12.13</span>
 - [[m원 탐색 트리|m원 탐색 트리]] <span class="recent-kind">CS·통계 메모</span> <span class="recent-date">2026.12.13</span>
-- [[원형 큐 삽입과 삭제|원형 큐 삽입과 삭제]] <span class="recent-kind">CS·통계 메모</span> <span class="recent-date">2026.12.13</span>
 
 <!-- recent:end -->
 

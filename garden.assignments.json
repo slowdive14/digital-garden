@@ -2220,8 +2220,17 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "P - 설명하는 신앙과 곁에 있는 신앙": {
+      "title": "설명하는 신앙과 곁에 있는 신앙",
+      "hubs": [
+        "수용",
+        "행복과 의미"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-15T14:48:33.184Z"
+  "lastAutoClassified": "2026-12-15T16:42:35.275Z"
 }
