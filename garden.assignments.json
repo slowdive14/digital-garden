@@ -2211,8 +2211,17 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "배낭 문제": {
+      "title": "배낭 문제",
+      "hubs": [
+        "프로그래밍과 알고리즘",
+        "시간관리"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-14T12:17:38.954Z"
+  "lastAutoClassified": "2026-12-15T14:48:33.184Z"
 }
