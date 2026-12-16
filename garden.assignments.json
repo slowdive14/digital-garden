@@ -2229,8 +2229,16 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "Day03_02.1-02.2 변수 사용하고 출력하기": {
+      "title": "Day03_02.1-02.2 변수 사용하고 출력하기",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-15T16:42:35.275Z"
+  "lastAutoClassified": "2026-12-16T08:09:54.114Z"
 }

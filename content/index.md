@@ -19,6 +19,7 @@ cardSummary: DIGITAL GARDEN · SINCE 2022
 
 <!-- recent:start: 동기화할 때 실제 수정일 순으로 자동으로 채웁니다. 직접 고치지 마세요. -->
 
+- [[Day03_02.1-02.2 변수 사용하고 출력하기|Day03_02.1-02.2 변수 사용하고 출력하기]] <span class="recent-kind">CS·통계 메모</span> <span class="recent-date">2026.12.16</span>
 - [[P - 설명하는 신앙과 곁에 있는 신앙|설명하는 신앙과 곁에 있는 신앙]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.16</span>
 - [[배낭 문제|배낭 문제]] <span class="recent-kind">CS·통계 메모</span> <span class="recent-date">2026.12.15</span>
 - [[P - 일의 결과에 종속되지 않는 매일의 자기극복|일의 결과에 종속되지 않는 매일의 자기극복]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.14</span>
@@ -26,7 +27,6 @@ cardSummary: DIGITAL GARDEN · SINCE 2022
 - [[P - 미래의 성과를 기대하지 않고 그저 하고자 한 일을 하는 불모의 삶|미래의 성과를 기대하지 않고 그저 하고자 한 일을 하는 불모의 삶]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.14</span>
 - [[Day01_01.1-01.2 파이썬과 프로그래밍 이해하기|Day01_01.1-01.2 파이썬과 프로그래밍 이해하기]] <span class="recent-kind">CS·통계 메모</span> <span class="recent-date">2026.12.14</span>
 - [[이중 연결 리스트 삽입|이중 연결 리스트 삽입]] <span class="recent-kind">CS·통계 메모</span> <span class="recent-date">2026.12.13</span>
-- [[m원 탐색 트리|m원 탐색 트리]] <span class="recent-kind">CS·통계 메모</span> <span class="recent-date">2026.12.13</span>
 
 <!-- recent:end -->
 
