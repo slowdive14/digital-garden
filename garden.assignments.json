@@ -2246,8 +2246,16 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "이진 탐색": {
+      "title": "이진 탐색",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-16T08:40:26.157Z"
+  "lastAutoClassified": "2026-12-17T14:02:19.812Z"
 }
