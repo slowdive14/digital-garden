@@ -2254,8 +2254,35 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "2026 독서생활을 돌아보는 질문들": {
+      "title": "2026 독서생활을 돌아보는 질문들",
+      "hubs": [
+        "메모와 지식관리"
+      ],
+      "confidence": "low",
+      "suggest": "독서",
+      "by": "gemini"
+    },
+    "P - 위생관리처럼 독서를 생활 습관으로": {
+      "title": "위생관리처럼 독서를 생활 습관으로",
+      "hubs": [
+        "습관과 자기조절",
+        "마인드셋"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "Day08_04.1 중 메모리 참조 그림으로 이해": {
+      "title": "Day08_04.1 중 메모리 참조 그림으로 이해",
+      "hubs": [
+        "프로그래밍과 알고리즘",
+        "컴퓨터 시스템"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-17T14:02:19.812Z"
+  "lastAutoClassified": "2026-12-21T12:33:26.920Z"
 }

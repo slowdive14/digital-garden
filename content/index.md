@@ -19,14 +19,14 @@ cardSummary: DIGITAL GARDEN · SINCE 2022
 
 <!-- recent:start: 동기화할 때 실제 수정일 순으로 자동으로 채웁니다. 직접 고치지 마세요. -->
 
+- [[2026 독서생활을 돌아보는 질문들|2026 독서생활을 돌아보는 질문들]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.21</span>
+- [[Day08_04.1 중 메모리 참조 그림으로 이해|Day08_04.1 중 메모리 참조 그림으로 이해]] <span class="recent-kind">CS·통계 메모</span> <span class="recent-date">2026.12.21</span>
+- [[P - 위생관리처럼 독서를 생활 습관으로|위생관리처럼 독서를 생활 습관으로]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.21</span>
 - [[이진 탐색|이진 탐색]] <span class="recent-kind">CS·통계 메모</span> <span class="recent-date">2026.12.17</span>
 - [[P - 어떤 행동을 선택할 것인지가 중요|어떤 행동을 선택할 것인지가 중요]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.16</span>
 - [[Day03_02.1-02.2 변수 사용하고 출력하기|Day03_02.1-02.2 변수 사용하고 출력하기]] <span class="recent-kind">CS·통계 메모</span> <span class="recent-date">2026.12.16</span>
 - [[P - 설명하는 신앙과 곁에 있는 신앙|설명하는 신앙과 곁에 있는 신앙]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.16</span>
 - [[배낭 문제|배낭 문제]] <span class="recent-kind">CS·통계 메모</span> <span class="recent-date">2026.12.15</span>
-- [[P - 일의 결과에 종속되지 않는 매일의 자기극복|일의 결과에 종속되지 않는 매일의 자기극복]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.14</span>
-- [[P - 까뮈의 반항이 야기하는 긴장은 애도나 ACT의 수용과 비슷한 면도|까뮈의 반항이 야기하는 긴장은 애도나 ACT의 수용과 비슷한 면도]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.14</span>
-- [[P - 미래의 성과를 기대하지 않고 그저 하고자 한 일을 하는 불모의 삶|미래의 성과를 기대하지 않고 그저 하고자 한 일을 하는 불모의 삶]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.14</span>
 
 <!-- recent:end -->
 
