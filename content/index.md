@@ -2,13 +2,13 @@
 title: 잔향의 마음 로그
 description: '심리치료와 글쓰기, 그리고 마음에 관해 읽고 생각한 것들을 천천히 가꿔 가는 디지털 가든입니다.'
 publish: true
-cardSummary: DIGITAL GARDEN · SINCE 2022
+cardSummary: 읽고 배운 것을 메모 씨앗으로 심고 가꾸는 정원입니다.
 ---
 
 <div class="garden-hero">
-<p class="garden-eyebrow">DIGITAL GARDEN · SINCE 2022</p>
 <p class="garden-lead">읽고 배운 것을 메모 씨앗으로 심고 가꾸는 정원입니다.</p>
 <p class="garden-sub">완성된 글보다 자라는 중인 생각이 더 많습니다. 링크를 따라 천천히 걸어 보세요.</p>
+<p class="garden-count">2022년부터 심은 노트 433개</p>
 </div>
 
 > [!quote]
@@ -19,19 +19,19 @@ cardSummary: DIGITAL GARDEN · SINCE 2022
 
 <!-- recent:start: 동기화할 때 실제 수정일 순으로 자동으로 채웁니다. 직접 고치지 마세요. -->
 
-- [[P - 기대하지 않을 때 행동이 자유롭다|기대하지 않을 때 행동이 자유롭다]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.23</span>
-- [[P - 설명하는 신앙과 곁에 있는 신앙|설명하는 신앙과 곁에 있는 신앙]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.23</span>
-- [[Day09_04.3 딕셔너리 중 값 수정과 추가|Day09_04.3 딕셔너리 중 값 수정과 추가]] <span class="recent-kind">CS·통계 메모</span> <span class="recent-date">2026.12.22</span>
-- [[Day09_04.2 튜플 중 함수와 메서드 차이|Day09_04.2 튜플 중 함수와 메서드 차이]] <span class="recent-kind">CS·통계 메모</span> <span class="recent-date">2026.12.22</span>
-- [[P - 사르트르가 말하는 자유의 의미|사르트르가 말하는 자유의 의미]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.22</span>
-- [[2026 독서생활을 돌아보는 질문들|2026 독서생활을 돌아보는 질문들]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.21</span>
-- [[Day08_04.1 중 메모리 참조 그림으로 이해|Day08_04.1 중 메모리 참조 그림으로 이해]] <span class="recent-kind">CS·통계 메모</span> <span class="recent-date">2026.12.21</span>
-- [[P - 위생관리처럼 독서를 생활 습관으로|위생관리처럼 독서를 생활 습관으로]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.21</span>
+- <span class="recent-date">2026.12.23</span> <span class="kind-mark kind-cs"></span> [[Day09_04.2 튜플 중 함수와 메서드 차이|Day09_04.2 튜플 중 함수와 메서드 차이]] <span class="recent-kind">CS·통계 메모</span>
+- <span class="recent-date is-repeat">2026.12.23</span> <span class="kind-mark kind-permanent"></span> [[P - 기대하지 않을 때 행동이 자유롭다|기대하지 않을 때 행동이 자유롭다]] <span class="recent-kind">문헌 메모</span>
+- <span class="recent-date is-repeat">2026.12.23</span> <span class="kind-mark kind-permanent"></span> [[P - 설명하는 신앙과 곁에 있는 신앙|설명하는 신앙과 곁에 있는 신앙]] <span class="recent-kind">문헌 메모</span>
+- <span class="recent-date">2026.12.22</span> <span class="kind-mark kind-cs"></span> [[Day09_04.3 딕셔너리 중 값 수정과 추가|Day09_04.3 딕셔너리 중 값 수정과 추가]] <span class="recent-kind">CS·통계 메모</span>
+- <span class="recent-date is-repeat">2026.12.22</span> <span class="kind-mark kind-permanent"></span> [[P - 사르트르가 말하는 자유의 의미|사르트르가 말하는 자유의 의미]] <span class="recent-kind">문헌 메모</span>
+- <span class="recent-date">2026.12.21</span> <span class="kind-mark kind-permanent"></span> [[2026 독서생활을 돌아보는 질문들|2026 독서생활을 돌아보는 질문들]] <span class="recent-kind">문헌 메모</span>
+- <span class="recent-date is-repeat">2026.12.21</span> <span class="kind-mark kind-cs"></span> [[Day08_04.1 중 메모리 참조 그림으로 이해|Day08_04.1 중 메모리 참조 그림으로 이해]] <span class="recent-kind">CS·통계 메모</span>
+- <span class="recent-date is-repeat">2026.12.21</span> <span class="kind-mark kind-permanent"></span> [[P - 위생관리처럼 독서를 생활 습관으로|위생관리처럼 독서를 생활 습관으로]] <span class="recent-kind">문헌 메모</span>
 
 <!-- recent:end -->
 
 ## 정원 지도
 
-<p class="garden-map-caption">점 하나가 노트 하나이고, 선은 노트 사이의 링크입니다. 큰 점과 이름표는 여러 노트가 모이는 주제 허브입니다. 점에 마우스를 올리면(휴대폰은 한 번 누르면) 미리보기가 나오고 연결된 노트가 한눈에 들어옵니다. 끌어서 옮기고, 휠이나 두 손가락으로 확대할 수 있습니다.</p>
+<p class="garden-map-caption">점 하나가 노트 하나, 선은 노트 사이의 링크입니다. 점에 마우스를 올리면(휴대폰은 한 번 누르면) 미리보기와 연결된 노트가 보입니다.</p>
 
 <div class="garden-map garden-map--global" data-mode="global"></div>
