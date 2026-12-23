@@ -3,6 +3,10 @@
 import topicsConfig from "../garden.topics.json"
 import type { QuartzPluginData } from "../quartz/plugins/vfile"
 
+/** Class for the coloured mark of a note kind (same colours as the garden map). */
+export const kindMark = (type: string) =>
+  `kind-mark kind-${(topicsConfig.kindMarks as Record<string, string>)[type] ?? "other"}`
+
 type Group = { name: string; hubs: QuartzPluginData[] }
 
 // Root-level notes are topic hubs, except retired ones the sync marks unlisted.

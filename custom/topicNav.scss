@@ -7,7 +7,9 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding-bottom: 1.5rem;
+  // Room for the hover background, which reaches past the text on both sides.
+  margin-inline: -0.5rem;
+  padding: 0 0.7rem 1.5rem 0.5rem;
   scrollbar-width: thin;
   scrollbar-color: var(--lightgray) transparent;
 
@@ -27,9 +29,9 @@
     margin: 1.1rem 0 0.35rem;
     color: var(--gray);
     font-family: var(--bodyFont);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0;
   }
 
   .topic-nav__group:first-child h3 {
@@ -51,11 +53,13 @@
     justify-content: space-between;
     align-items: baseline;
     gap: 0.5rem;
+    margin: 0 -0.5rem;
     padding: 0.22rem 0.5rem;
     border-radius: 6px;
     background: none;
     color: var(--darkgray);
     font-size: 0.92rem;
+    font-weight: 400;
     line-height: 1.5;
 
     &:hover {
@@ -66,13 +70,13 @@
     // The note you are reading belongs to this topic.
     &.is-related {
       color: var(--secondary);
-      font-weight: 600;
+      font-weight: 500;
     }
 
     &.is-current {
       background: var(--highlight);
       color: var(--secondary);
-      font-weight: 600;
+      font-weight: 500;
     }
   }
 
@@ -97,7 +101,7 @@
     order: 10;
     width: 100%;
     margin: 0.75rem 0 0;
-    padding-bottom: 0;
+    padding: 0;
     // The dropdown below must not be clipped by the scroll area used on wide screens.
     overflow: visible;
 

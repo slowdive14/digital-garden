@@ -21,14 +21,14 @@ configuration:
       header: Gowun Batang
       body: IBM Plex Sans KR
       code: IBM Plex Mono
-    # One accent (deep garden green) on warm paper; see DESIGN.md.
+    # One accent (deep garden green); neutrals carry a trace of the same green. See DESIGN.md.
     colors:
       lightMode:
-        light: "#fbfaf6"
-        lightgray: "#e6e3da"
-        gray: "#6f726b"
-        darkgray: "#33362f"
-        dark: "#1c1f1b"
+        light: "#f8faf7"
+        lightgray: "#dfe4de"
+        gray: "#657068"
+        darkgray: "#2f3731"
+        dark: "#18201b"
         secondary: "#2f6b5a"
         tertiary: "#b07a4f"
         highlight: rgba(47, 107, 90, 0.08)

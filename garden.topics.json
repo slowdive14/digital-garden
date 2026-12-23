@@ -78,5 +78,15 @@
     "평가 메모": "임상·상담 메모",
     "posts": "글",
     "CS": "CS·통계 메모"
+  },
+  "_kindMarks": "노트 종류별 표시 색(정원 지도와 같은 색). 여기 없는 종류는 other(회색)입니다.",
+  "kindMarks": {
+    "문헌 메모": "permanent",
+    "의견": "opinion",
+    "개요": "opinion",
+    "글": "opinion",
+    "임상·상담 메모": "clinical",
+    "CS·통계 메모": "cs",
+    "주제": "hub"
   }
 }

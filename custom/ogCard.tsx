@@ -8,11 +8,11 @@ import path from "node:path"
 import type { SocialImageOptions } from "@quartz-community/og-image"
 
 const C = {
-  paper: "#fbfaf6",
-  ink: "#1c1f1b",
-  body: "#33362f",
-  muted: "#6f726b",
-  rule: "#e6e3da",
+  paper: "#f8faf7",
+  ink: "#18201b",
+  body: "#2f3731",
+  muted: "#657068",
+  rule: "#dfe4de",
   green: "#2f6b5a",
   tint: "#e7efe9",
 }

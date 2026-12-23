@@ -543,6 +543,7 @@ function syncSource(source, state) {
       } else {
         const type = top ? topicsConfig.noteTypes?.[folderTitle(top)] : "주제"
         if (type) data.noteType = type
+        if (type) state.kinds.set(fileBase, type)
       }
       // Drop the "P - " style prefix from the displayed title.
       const prefixed = String(data.title ?? fileBase).match(PREFIX)
@@ -725,9 +726,13 @@ function reportUnassigned(stats) {
   )
 }
 
+// The coloured mark of a note kind: same colours as the garden map.
+const kindMark = (type, named = false) =>
+  `<span class="kind-mark kind-${topicsConfig.kindMarks?.[type] ?? "other"}"${named ? ` title="${type ?? "기타"}"` : ""}></span>`
+
 // One list per hub page: the vault's own list and the classified notes merged,
 // newest first, each with its date; notes from the last 14 days get a "새 글" mark.
-function rebuildHubLists(dates) {
+function rebuildHubLists(dates, kinds) {
   const pad = (n) => String(n).padStart(2, "0")
   const fmt = (d) => `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`
   const fresh = Date.now() - 14 * 24 * 3600 * 1000
@@ -755,13 +760,22 @@ function rebuildHubLists(dates) {
       .map((r) => {
         const date = r.when ? ` <span class="note-date">${fmt(r.when)}</span>` : ""
         const badge = r.when && r.when.getTime() > fresh ? ` <span class="new-badge">새 글</span>` : ""
-        return `- [[${r.name}|${r.alias}]]${badge}${date}`
+        return `- ${kindMark(kinds.get(r.name), true)} [[${r.name}|${r.alias}]]${badge}${date}`
       })
       .join("\n")
     const intro = keep.join("\n").replace(/\n{3,}/g, "\n\n").trim()
     const body = `${intro ? intro + "\n\n" : ""}## 노트 ${rows.length}개\n\n<p class="auto-topic-note">최근에 수정한 노트부터 보여 줍니다.</p>\n\n${list}\n`
     fs.writeFileSync(file, matter.stringify({ content: body }, parsed.data))
   }
+}
+
+// "2022년부터 심은 노트 N개" on the home page (hub pages are not counted).
+function writeNoteCount() {
+  const index = path.join(contentDir, "index.md")
+  if (!fs.existsSync(index)) return
+  const count = contentNotes().size - hubFiles().size
+  const text = fs.readFileSync(index, "utf8")
+  fs.writeFileSync(index, text.replace(/<!-- count -->.*?<!-- \/count -->/, String(count)))
 }
 
 // Fill the home page's "최근에 수정한 글" with the most recently edited notes.
@@ -773,12 +787,18 @@ function writeRecentSection(recent, limit = 8) {
   if (!re.test(text)) return
   const pad = (n) => String(n).padStart(2, "0")
   const fmt = (d) => `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`
+  // Dates lead the row, like a journal; a date repeated from the row above is
+  // only drawn once (custom.scss), so notes of one day read as a group.
+  let last = ""
   const md = [...recent]
     .sort((a, b) => b.when - a.when)
     .slice(0, limit)
     .map((r) => {
       const kind = r.kind ? ` <span class="recent-kind">${r.kind}</span>` : ""
-      return `- [[${r.name}|${aliasText(r.title)}]]${kind} <span class="recent-date">${fmt(r.when)}</span>`
+      const day = fmt(r.when)
+      const cls = day === last ? "recent-date is-repeat" : "recent-date"
+      last = day
+      return `- <span class="${cls}">${day}</span> ${kindMark(r.kind)} [[${r.name}|${aliasText(r.title)}]]${kind}`
     })
     .join("\n")
   fs.writeFileSync(index, text.replace(re, (_, start, end) => `${start}\n\n${md}\n\n${end}`))
@@ -833,6 +853,7 @@ if (CHECK_ONLY) {
 const state = {
   seen: new Set(),
   recent: [],
+  kinds: new Map(), // note name → noteType, for the coloured marks in lists
   dates: new Map(), // note name → last edit (or written) date, for hub lists
   stats: {
     copied: 0,
@@ -879,10 +900,11 @@ for (const source of config.sources) syncSource(source, state)
 if (!DRY_RUN) {
   applyAssignments(state.stats)
   reportUnassigned(state.stats)
-  rebuildHubLists(state.dates)
+  rebuildHubLists(state.dates, state.kinds)
   writeFolderIndexes()
   writeTopicSection()
   writeRecentSection(state.recent)
+  writeNoteCount()
 }
 
 const { stats } = state

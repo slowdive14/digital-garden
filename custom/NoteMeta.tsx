@@ -7,7 +7,7 @@ import type {
   QuartzComponentProps,
 } from "../quartz/components/types"
 import { resolveRelative, simplifySlug, type FullSlug } from "../quartz/util/path"
-import { groupOf, hubName, topicsOf } from "./topics"
+import { groupOf, hubName, kindMark, topicsOf } from "./topics"
 import script from "./noteMeta.inline"
 import style from "./noteMeta.scss"
 
@@ -25,12 +25,13 @@ const NoteMeta: QuartzComponent = ({ fileData, allFiles }: QuartzComponentProps)
     <div class="note-meta">
       {type && (
         <span class={`note-meta__type ${type === "주제" ? "is-topic" : ""}`}>
-          {group ? `주제 · ${group}` : type}
+          <span class={kindMark(type)} aria-hidden="true" />
+          {group ? `${group} 주제` : type}
         </span>
       )}
       {topics.length > 0 && (
         <span class="note-meta__topics">
-          <span class="note-meta__label">속한 주제</span>
+          <span class="note-meta__label">주제</span>
           {topics.map((h) => (
             <a href={resolveRelative(slug, h.slug as FullSlug)} class="internal note-meta__topic">
               {hubName(h)}

@@ -5,9 +5,9 @@ publish: true
 ---
 
 <div class="garden-hero">
-<p class="garden-eyebrow">DIGITAL GARDEN · SINCE 2022</p>
 <p class="garden-lead">읽고 배운 것을 메모 씨앗으로 심고 가꾸는 정원입니다.</p>
 <p class="garden-sub">완성된 글보다 자라는 중인 생각이 더 많습니다. 링크를 따라 천천히 걸어 보세요.</p>
+<p class="garden-count">2022년부터 심은 노트 <!-- count --><!-- /count -->개</p>
 </div>
 
 > [!quote]
@@ -21,6 +21,6 @@ publish: true
 
 ## 정원 지도
 
-<p class="garden-map-caption">점 하나가 노트 하나이고, 선은 노트 사이의 링크입니다. 큰 점과 이름표는 여러 노트가 모이는 주제 허브입니다. 점에 마우스를 올리면(휴대폰은 한 번 누르면) 미리보기가 나오고 연결된 노트가 한눈에 들어옵니다. 끌어서 옮기고, 휠이나 두 손가락으로 확대할 수 있습니다.</p>
+<p class="garden-map-caption">점 하나가 노트 하나, 선은 노트 사이의 링크입니다. 점에 마우스를 올리면(휴대폰은 한 번 누르면) 미리보기와 연결된 노트가 보입니다.</p>
 
 <div class="garden-map garden-map--global" data-mode="global"></div>

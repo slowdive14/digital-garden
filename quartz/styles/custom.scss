@@ -36,7 +36,54 @@ h4 {
 }
 
 article h2 {
-  margin-top: 2.4rem;
+  margin-top: 2.8rem;
+  font-size: 1.4rem;
+}
+
+article h3 {
+  font-size: 1.2rem;
+}
+
+// Notes use h4 for their template sections (생각, 발췌, 연결).
+article h4 {
+  margin: 2.2rem 0 0.6rem;
+  font-size: 1.1rem;
+}
+
+// Site name: a quiet signature. The page's own title is the largest thing on it.
+.page-title,
+.page-title a {
+  font-size: 1.3rem;
+}
+
+.article-title {
+  margin-top: 0;
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.35rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.content-meta {
+  color: var(--gray);
+  font-size: 0.88rem;
+}
+
+// A topic page is an index, so the day its file was made says nothing.
+.page-header:has(.note-meta__type.is-topic) .content-meta {
+  display: none;
+}
+
+// Most notes are bullet lists: keep them near the left edge of the text, with
+// markers lighter than the words.
+article {
+  // (The map inside an article brings its own lists and links.)
+  :is(ul, ol):not(.garden-map *) {
+    padding-left: 1.35rem;
+  }
+
+  li::marker {
+    color: var(--gray);
+  }
 }
 
 // Keep the site title on one line next to the mobile toolbar.
@@ -52,24 +99,77 @@ article h2 {
   }
 }
 
-// Dates and "새 글" marks in hub lists.
+// The coloured mark of a note kind: the same shape and colour as its dot on the
+// garden map (colours in custom/gardenMap.scss).
+.kind-mark {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--gm-other);
+
+  &.kind-permanent {
+    background: var(--gm-permanent);
+  }
+
+  &.kind-opinion {
+    background: var(--gm-opinion);
+  }
+
+  &.kind-clinical {
+    background: var(--gm-clinical);
+  }
+
+  &.kind-cs {
+    border-radius: 2px;
+    background: var(--gm-cs);
+  }
+
+  &.kind-hub {
+    background: var(--gm-hub);
+  }
+}
+
+// Topic pages: mark, title, then the date in its own column.
+.auto-topic-note + ul {
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0.42rem 0;
+    line-height: 1.6;
+  }
+
+  li > a.internal {
+    color: var(--dark);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--secondary);
+    }
+  }
+}
+
 .note-date {
-  margin-left: 0.5rem;
+  flex: 0 0 auto;
+  margin-left: auto;
   color: var(--gray);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .new-badge {
-  margin-left: 0.4rem;
-  padding: 0.05rem 0.4rem;
-  border-radius: 999px;
-  background: var(--secondary);
-  color: var(--light);
-  font-size: 0.68rem;
-  font-weight: 600;
-  vertical-align: 0.1em;
+  flex: 0 0 auto;
+  color: var(--secondary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 // Caption under the hub list.
@@ -77,6 +177,31 @@ article h2 {
   margin-top: -0.4rem;
   color: var(--gray);
   font-size: 0.85rem;
+}
+
+// Phones: the header sits right above the title, and a list row gives its whole
+// width to the title with the date below it.
+@media #{$mobile} {
+  #quartz-body .page-header {
+    margin-top: 1.6rem;
+  }
+
+  .auto-topic-note + ul li {
+    flex-wrap: wrap;
+    row-gap: 0;
+
+    > a {
+      flex: 1 1 calc(100% - 1.25rem);
+    }
+
+    .note-date {
+      margin-left: 1.25rem;
+    }
+
+    .new-badge {
+      order: 1;
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -98,8 +223,34 @@ a.internal.broken {
   text-underline-offset: 0.25em;
 }
 
-a.internal:not(.broken) {
-  border-radius: 4px;
+// In running text a link is an underline, not a bold word on a tinted block:
+// notes are full of links and the blocks drowned out the sentences.
+article a.internal:not(.broken, .garden-map *) {
+  padding: 0;
+  border-radius: 2px;
+  background: none;
+  font-weight: 500;
+}
+
+article a:not(.broken, .garden-map *):not(:has(> img)) {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--secondary) 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+a.internal.broken {
+  font-weight: 400;
+}
+
+:is(a, button, summary, input):focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
 }
 
 // ---------------------------------------------------------------------------
@@ -121,6 +272,10 @@ a.internal:not(.broken) {
     font-size: 1.1rem;
     line-height: 1.75;
     color: var(--darkgray);
+
+    > p {
+      margin: 0;
+    }
   }
 }
 
@@ -133,30 +288,30 @@ body[data-slug="index"] {
   }
 
   .garden-hero {
-    margin: 1.5rem 0 2.5rem;
-  }
-
-  .garden-eyebrow {
-    margin: 0 0 1rem;
-    font-family: var(--codeFont);
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    color: var(--secondary);
+    margin: 0 0 2rem;
   }
 
   .garden-lead {
-    margin: 0 0 0.9rem;
+    margin: 0 0 1rem;
     font-family: var(--headerFont);
-    font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+    font-size: clamp(1.75rem, 1.1rem + 2.7vw, 3rem);
     font-weight: 700;
-    line-height: 1.45;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
     color: var(--dark);
     word-break: keep-all;
+    text-wrap: balance;
   }
 
-  .garden-sub {
+  .garden-sub,
+  .garden-count {
     margin: 0;
     color: var(--gray);
+  }
+
+  .garden-count {
+    font-size: 0.92rem;
+    font-variant-numeric: tabular-nums;
   }
 
   .garden-map-caption {
@@ -166,45 +321,119 @@ body[data-slug="index"] {
     line-height: 1.7;
   }
 
-  // Recently modified notes as a plain list with hairlines.
-  .recent-kind {
-    display: inline-block;
-    margin-left: 0.5rem;
-    padding: 0.05rem 0.5rem;
-    border: 1px solid var(--lightgray);
-    border-radius: 999px;
-    color: var(--darkgray);
-    font-size: 0.72rem;
-    font-weight: 400;
-    vertical-align: 0.1em;
-    white-space: nowrap;
-  }
-
-  .recent-date {
-    margin-left: 0.5rem;
-    color: var(--gray);
-    font-size: 0.8rem;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-
+  // Recent notes as a journal: the day in the margin, written once, then the
+  // notes of that day. A rule separates days, not single notes.
   h2#최근에-수정한-글 + ul {
+    margin: 0;
     padding: 0;
     list-style: none;
 
     li {
+      display: grid;
+      grid-template-columns: 6rem 0.55rem minmax(0, 1fr) auto;
+      align-items: baseline;
+      column-gap: 0.7rem;
       margin: 0;
-      padding: 0.6rem 0;
-      border-bottom: 1px solid var(--lightgray);
+      padding: 0.36rem 0;
+      line-height: 1.6;
     }
 
-    li > a {
-      background: none;
+    li:has(.recent-date:not(.is-repeat)):not(:first-child) {
+      margin-top: 0.6rem;
+      padding-top: 0.96rem;
+      border-top: 1px solid var(--lightgray);
+    }
+
+    li > a.internal {
       color: var(--dark);
+      text-decoration: none;
 
       &:hover {
         color: var(--secondary);
       }
+    }
+  }
+
+  .recent-date,
+  .recent-kind {
+    color: var(--gray);
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  // Still there for screen readers, which read each row on its own.
+  .recent-date.is-repeat {
+    opacity: 0;
+  }
+}
+
+@media #{$mobile} {
+  body[data-slug="index"] h2#최근에-수정한-글 + ul li {
+    grid-template-columns: 0.55rem minmax(0, 1fr);
+
+    .recent-date {
+      grid-column: 1 / -1;
+    }
+
+    .recent-date.is-repeat,
+    .recent-kind {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+}
+
+// The home page has nothing for the right column, so its page takes that space:
+// the quotation sits beside the recent notes and the map runs the full width.
+@media #{$desktop} {
+  body[data-slug="index"] {
+    .page > #quartz-body {
+      grid-template-columns: $sidePanelWidth minmax(0, 1fr);
+      grid-template-areas:
+        "grid-sidebar-left grid-header"
+        "grid-sidebar-left grid-center"
+        "grid-sidebar-left grid-footer";
+
+      .sidebar.right {
+        display: none;
+      }
+
+      .center,
+      footer {
+        box-sizing: border-box;
+        padding-right: 2rem;
+      }
+    }
+
+    article > .markdown-rendered {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 16rem;
+      column-gap: 4rem;
+
+      > * {
+        grid-column: 1 / -1;
+        min-width: 0;
+      }
+
+      > h2#최근에-수정한-글,
+      > h2#최근에-수정한-글 + ul {
+        grid-column: 1;
+      }
+
+      > .callout.quote {
+        grid-column: 2;
+        grid-row: 2 / span 2;
+        align-self: start;
+        margin-top: 3rem;
+      }
+    }
+
+    .garden-map--global .garden-map__frame {
+      height: clamp(520px, 74vh, 760px);
     }
   }
 }

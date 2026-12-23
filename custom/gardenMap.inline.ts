@@ -1562,7 +1562,19 @@ function mountLocal(root: HTMLElement, graph: Graph, center: string, semantic?: 
   more.href = `${rootPrefix()}?map=${encodeURIComponent(center)}#정원-지도`
   more.textContent = "정원 전체 지도에서 이 노트 보기 →"
 
+  // The slot keeps its height, so do not leave it blank: start with the first
+  // linked note (or one to read next; a topic has no text to show). It does not count as "previewed", so on phones the first tap on
+  // that title still previews it.
+  const first = [...shown, ...related].find((n) => n.cat !== "hub") ?? shown[0]
   root.append(ego, preview)
+  if (first) {
+    const touch = !window.matchMedia("(hover: hover)").matches
+    const tip = preview.firstElementChild
+    showPreview(first)
+    allRows.get(first)?.classList.remove("is-active")
+    previewed = undefined
+    if (touch && tip) preview.after(tip)
+  }
   if (relatedBox) root.append(relatedBox)
   root.append(more)
   requestAnimationFrame(paintLines)
