@@ -19,14 +19,14 @@ cardSummary: DIGITAL GARDEN · SINCE 2022
 
 <!-- recent:start: 동기화할 때 실제 수정일 순으로 자동으로 채웁니다. 직접 고치지 마세요. -->
 
+- [[P - 기대하지 않을 때 행동이 자유롭다|기대하지 않을 때 행동이 자유롭다]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.23</span>
+- [[P - 설명하는 신앙과 곁에 있는 신앙|설명하는 신앙과 곁에 있는 신앙]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.23</span>
 - [[Day09_04.3 딕셔너리 중 값 수정과 추가|Day09_04.3 딕셔너리 중 값 수정과 추가]] <span class="recent-kind">CS·통계 메모</span> <span class="recent-date">2026.12.22</span>
 - [[Day09_04.2 튜플 중 함수와 메서드 차이|Day09_04.2 튜플 중 함수와 메서드 차이]] <span class="recent-kind">CS·통계 메모</span> <span class="recent-date">2026.12.22</span>
 - [[P - 사르트르가 말하는 자유의 의미|사르트르가 말하는 자유의 의미]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.22</span>
 - [[2026 독서생활을 돌아보는 질문들|2026 독서생활을 돌아보는 질문들]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.21</span>
 - [[Day08_04.1 중 메모리 참조 그림으로 이해|Day08_04.1 중 메모리 참조 그림으로 이해]] <span class="recent-kind">CS·통계 메모</span> <span class="recent-date">2026.12.21</span>
 - [[P - 위생관리처럼 독서를 생활 습관으로|위생관리처럼 독서를 생활 습관으로]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.21</span>
-- [[이진 탐색|이진 탐색]] <span class="recent-kind">CS·통계 메모</span> <span class="recent-date">2026.12.17</span>
-- [[P - 어떤 행동을 선택할 것인지가 중요|어떤 행동을 선택할 것인지가 중요]] <span class="recent-kind">문헌 메모</span> <span class="recent-date">2026.12.16</span>
 
 <!-- recent:end -->
 
