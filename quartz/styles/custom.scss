@@ -432,7 +432,7 @@ body[data-slug="index"] {
       }
     }
 
-    .garden-map--global .garden-map__frame {
+    .garden-map--global:not(.garden-map--expanded) .garden-map__frame {
       height: clamp(520px, 74vh, 760px);
     }
   }

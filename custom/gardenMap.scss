@@ -9,7 +9,7 @@
   --gm-clinical: #a8507c;
   --gm-cs: #3aa89a;
   --gm-other: #a3a39b;
-  --gm-edge: var(--lightgray);
+  --gm-edge: #ccd4cc;
   --gm-edge-strong: var(--gray);
   --gm-surface: var(--light);
   --gm-ink: var(--dark);
@@ -150,7 +150,31 @@
   border-radius: 12px;
   background: var(--light);
   overflow: hidden;
+  // One finger scrolls the page; two fingers reach the map (gardenMap.inline.ts).
+  touch-action: pan-y;
+}
+
+.garden-map--expanded .garden-map__frame {
   touch-action: none;
+}
+
+// Why 3D could not open.
+.garden-map__notice {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  z-index: 4;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  transform: translateX(-50%);
+  border-radius: 8px;
+  background: var(--dark);
+  color: var(--light);
+  font-size: 0.85rem;
+  line-height: 1.5;
 }
 
 .garden-map--local .garden-map__frame {
@@ -298,8 +322,12 @@
     top: 0;
     left: 0;
     padding: 0.05rem 0.35rem;
-    border-radius: 4px;
-    background: color-mix(in srgb, var(--light) 80%, transparent);
+    // A halo, not a plate: the dots behind a name stay visible.
+    text-shadow:
+      0 0 2px var(--light),
+      0 0 3px var(--light),
+      0 0 4px var(--light),
+      0 0 5px var(--light);
     color: var(--dark);
     font-size: 0.7rem;
     font-weight: 500;
@@ -313,14 +341,10 @@
   }
 }
 
-// The category legend and topic list are 2D tools. The 2D canvas must be hidden
-// here, not with the hidden attribute: its display: block would override that.
-.garden-map--3d {
-  .garden-map__canvas,
-  .garden-map__legend,
-  .garden-map__list {
-    display: none;
-  }
+// The 2D canvas must be hidden here, not with the hidden attribute: its
+// display: block would override that.
+.garden-map--3d .garden-map__canvas {
+  display: none;
 }
 
 .garden-map__tools {
@@ -433,6 +457,7 @@
   position: fixed;
   inset: 0;
   z-index: 999;
+  box-sizing: border-box;
   margin: 0;
   padding: 1rem;
   background: var(--light);
@@ -485,6 +510,11 @@
   .garden-map__list {
     flex: 0 0 auto;
     max-height: 260px;
+  }
+
+  // Enlarged, the list sits under the map and must leave it most of the screen.
+  .garden-map--expanded .garden-map__list {
+    max-height: 32vh;
   }
 
   // One line that scrolls sideways: wrapped, 25 topics pushed the map off screen.

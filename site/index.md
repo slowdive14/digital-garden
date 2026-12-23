@@ -21,6 +21,6 @@ publish: true
 
 ## 정원 지도
 
-<p class="garden-map-caption">점 하나가 노트 하나, 선은 노트 사이의 링크입니다. 점에 마우스를 올리면(휴대폰은 한 번 누르면) 미리보기와 연결된 노트가 보입니다.</p>
+<p class="garden-map-caption">점 하나가 노트 하나, 선은 노트 사이의 링크입니다. 점에 마우스를 올리면(휴대폰은 한 번 누르면) 미리보기와 연결된 노트가 보입니다. 휴대폰에서는 두 손가락으로 움직이고 확대합니다.</p>
 
 <div class="garden-map garden-map--global" data-mode="global"></div>

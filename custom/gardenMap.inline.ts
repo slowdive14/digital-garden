@@ -135,7 +135,11 @@ function makeExcerpt(text: string): string {
   return joined.length > 320 ? joined.slice(0, 319).trimEnd() + "…" : joined
 }
 
-const THREE_D_SRC = "https://cdn.jsdelivr.net/npm/3d-force-graph@1.80.1/dist/3d-force-graph.min.js"
+// Two hosts: some networks and blockers stop one of them.
+const THREE_D_SRC = [
+  "https://cdn.jsdelivr.net/npm/3d-force-graph@1.80.1/dist/3d-force-graph.min.js",
+  "https://unpkg.com/3d-force-graph@1.80.1/dist/3d-force-graph.min.js",
+]
 let threeLib: Promise<unknown> | undefined
 
 // The 3D library is large, so it loads only when someone asks for the 3D view.
@@ -143,15 +147,21 @@ function loadThree(): Promise<unknown> {
   threeLib ??= new Promise((resolve, reject) => {
     const g = window as unknown as { ForceGraph3D?: unknown }
     if (g.ForceGraph3D) return resolve(g.ForceGraph3D)
-    const el = document.createElement("script")
-    el.src = THREE_D_SRC
-    el.async = true
-    el.onload = () => resolve(g.ForceGraph3D)
-    el.onerror = () => {
-      threeLib = undefined
-      reject(new Error("3D 그래프를 불러오지 못했습니다"))
+    const attempt = (i: number) => {
+      const el = document.createElement("script")
+      el.src = THREE_D_SRC[i]
+      el.async = true
+      const failed = () => {
+        el.remove()
+        if (i + 1 < THREE_D_SRC.length) return attempt(i + 1)
+        threeLib = undefined
+        reject(new Error("3D library did not load"))
+      }
+      el.onload = () => (g.ForceGraph3D ? resolve(g.ForceGraph3D) : failed())
+      el.onerror = failed
+      document.head.append(el)
     }
-    document.head.append(el)
+    attempt(0)
   })
   return threeLib
 }
@@ -215,6 +225,10 @@ function buildSubgraph(graph: Graph, mode: "global" | "local", center: string) {
 }
 
 function makeLayout(nodes: GNode[], graph: Graph, mode: "global" | "local", center: string) {
+  // Spread the big map sideways on wide screens, where its frame is wide, and
+  // keep it upright on phones, so it fills the frame instead of a disc in it.
+  const wideFrame = window.matchMedia("(min-width: 1200px)").matches
+  const pull = window.matchMedia("(max-width: 800px)").matches ? [0.1, 0.07] : wideFrame ? [0.045, 0.12] : [0.07, 0.09]
   const byId = new Map(nodes.map((n) => [n.id, n]))
   const links: GLink[] = []
   for (const n of nodes) {
@@ -249,8 +263,8 @@ function makeLayout(nodes: GNode[], graph: Graph, mode: "global" | "local", cent
         .distanceMax(mode === "global" ? 320 : 400),
     )
     .force("collide", forceCollide<GNode>((d) => d.r + (mode === "global" ? 3.5 : 5)))
-    .force("x", forceX<GNode>(0).strength(mode === "global" ? 0.07 : 0.08))
-    .force("y", forceY<GNode>(0).strength(mode === "global" ? 0.09 : 0.08))
+    .force("x", forceX<GNode>(0).strength(mode === "global" ? pull[0] : 0.08))
+    .force("y", forceY<GNode>(0).strength(mode === "global" ? pull[1] : 0.08))
     .stop()
   // A static layout reads like a map and costs nothing after the first paint.
   for (let i = 0; i < 320; i++) sim.tick()
@@ -429,11 +443,13 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
       a.addEventListener("mouseenter", () => {
         hovered = n
         draw()
+        threeView?.recolor()
         syncListHover()
       })
       a.addEventListener("mouseleave", () => {
-        hovered = undefined
+        hovered = pinned
         draw()
+        threeView?.recolor()
         syncListHover()
       })
       li.append(a)
@@ -519,7 +535,8 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
   // Labels in screen space so they stay crisp. Few of them, each placed in the
   // first free spot around its dot (below, above, right, left) that covers no
   // other label and no visible dot; if none is free, the label is skipped and
-  // the title is still one hover (or one list entry) away.
+  // the title is still one hover (or one list entry) away. Topic names are the
+  // map's place names: they may lie over small dots, in the spot over the fewest.
   type Box = [number, number, number, number]
   const overlaps = (a: Box, b: Box) =>
     a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3]
@@ -540,7 +557,7 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
       if (prio >= 0) wanted.push({ n, prio })
     }
     wanted.sort((a, b) => b.prio - a.prio)
-    const cap = mode === "global" ? 14 : 7
+    const cap = mode === "global" ? (focus ? 14 : 34) : 7
 
     // Dots that are drawn at full strength act as obstacles for labels.
     const dots = layout.nodes
@@ -576,21 +593,27 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
       const free = (b: Box) =>
         inside(b) && !placed.some((p) => overlaps(p, b)) && !dots.some((d) => d.n !== n && overlaps(d.box, b))
       let box = spots.find(free)
+      if (!box && n.cat === "hub") {
+        const load = (b: Box) =>
+          dots.reduce((sum, d) => sum + (d.n !== n && overlaps(d.box, b) ? (d.n.cat === "hub" ? 50 : 1) : 0), 0)
+        const options = spots.filter((b) => inside(b) && !placed.some((p) => overlaps(p, b)))
+        box = options.sort((a, b) => load(a) - load(b))[0]
+        if (box && load(box) >= 50) box = undefined
+      }
       // Hovered and centre labels must show even when crowded.
       if (!box && prio >= 900) box = spots.find(inside) ?? spots[0]
       if (!box) continue
       placed.push(box)
       shown++
 
-      ctx.globalAlpha = 0.88
-      ctx.fillStyle = colors.surface
-      ctx.beginPath()
-      if (ctx.roundRect) ctx.roundRect(box[0], box[1], box[2], box[3], 5)
-      else ctx.rect(box[0], box[1], box[2], box[3])
-      ctx.fill()
-      ctx.globalAlpha = 1
-      ctx.fillStyle = colors.ink
+      // A halo in the background colour keeps the words clear without a plate
+      // that would blot out the dots around them.
       ctx.textAlign = "left"
+      ctx.lineJoin = "round"
+      ctx.lineWidth = 4
+      ctx.strokeStyle = colors.surface
+      ctx.strokeText(text, box[0] + 5, box[1] + h / 2 + 0.5)
+      ctx.fillStyle = colors.ink
       ctx.fillText(text, box[0] + 5, box[1] + h / 2 + 0.5)
     }
   }
@@ -626,8 +649,22 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
     return zoomIdentity.translate(tx, ty).scale(k)
   }
 
+  // On the page, scrolling past the map must not turn into zooming it: a wheel
+  // zooms only once the page has come to rest, and one finger scrolls the page
+  // (two move and zoom the map). Enlarged, the map takes every gesture.
+  let scrolledAt = 0
+  const onScroll = () => (scrolledAt = performance.now())
+  window.addEventListener("scroll", onScroll, { passive: true })
   const zoomBehavior = d3zoom<HTMLCanvasElement, unknown>()
     .scaleExtent([0.25, 8])
+    .filter((e: MouseEvent | TouchEvent) => {
+      if (e.type === "wheel" || "touches" in e) {
+        if (root.classList.contains("garden-map--expanded")) return true
+        if ("touches" in e) return e.touches.length > 1
+        return performance.now() - scrolledAt > 400
+      }
+      return !e.ctrlKey && !(e as MouseEvent).button
+    })
     .on("zoom", (e) => {
       transform = e.transform
       draw()
@@ -909,8 +946,9 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
     btn.addEventListener("click", () => {
       catFocus = catFocus === cat ? undefined : cat
       topicFocus = undefined
-      syncPressed()
+      // The list first: it changes the map's size, which framing the topic needs.
       renderList()
+      syncPressed()
       sel.call(zoomBehavior.transform, fit())
     })
   }
@@ -920,8 +958,9 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
       const hub = layout.nodes.find((n) => n.id === id)!
       topicFocus = topicFocus === hub ? undefined : hub
       catFocus = undefined
-      syncPressed()
+      // The list first: it changes the map's size, which framing the topic needs.
       renderList()
+      syncPressed()
       const members = topicFocus
         ? layout.nodes.filter((n) => n === hub || neighbors.get(hub.id)!.has(n.id))
         : undefined
@@ -935,6 +974,12 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
     syncPressed()
     renderList()
     sel.call(zoomBehavior.transform, fit())
+    if (threeView) {
+      hovered = undefined
+      hideCard()
+      threeView.recolor()
+      threeView.fitAll()
+    }
   }
   resetBtn.addEventListener("click", onReset)
 
@@ -964,6 +1009,14 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
     nodeResolution(n: number): FG
     nodeColor(f: (n: T3) => string): FG
     nodeLabel(f: () => string): FG
+    enableNodeDrag(b: boolean): FG
+    d3Force(name: string): Force3 | undefined
+    d3Force(name: string, f: unknown): FG
+    lights(): { isAmbientLight?: boolean; intensity: number; color: Color3 }[]
+    scene(): { fog: unknown }
+    controls(): { target: { x: number; y: number; z: number } }
+    camera(): { fov: number }
+    renderer(): { forceContextLoss(): void }
     linkColor(f: (l: { source: T3; target: T3 }) => string): FG
     linkVisibility(f: (l: { source: T3; target: T3 }) => boolean): FG
     linkOpacity(n: number): FG
@@ -977,13 +1030,32 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
     cameraPosition(): { x: number; y: number; z: number }
     cameraPosition(p: object, look?: object, ms?: number): FG
     graph2ScreenCoords(x: number, y: number, z: number): { x: number; y: number }
-    zoomToFit(ms?: number, pad?: number): FG
     _destructor(): void
   }
+  type Color3 = { set(c: string): Color3; clone(): Color3 }
+  type Force3 = { strength(f: unknown): Force3; distance(f: unknown): Force3; distanceMax(n: number): Force3 }
   type FGFactory = (opts?: object) => (el: HTMLElement) => FG
-  let threeView: { refresh(): void; destroy(): void } | undefined
+  let threeView: { refresh(): void; recolor(): void; fitAll(): void; destroy(): void } | undefined
+
+  // A line over the map when 3D cannot open, instead of a button that just stops.
+  let noticeTimer = 0
+  function notice(text: string) {
+    frame.querySelector(".garden-map__notice")?.remove()
+    window.clearTimeout(noticeTimer)
+    const p = document.createElement("p")
+    p.className = "garden-map__notice"
+    p.setAttribute("role", "status")
+    p.textContent = text
+    frame.append(p)
+    noticeTimer = window.setTimeout(() => p.remove(), 9000)
+  }
+  const NO_WEBGL =
+    "이 브라우저에서는 3D를 그릴 수 없습니다. 브라우저 설정에서 그래픽(하드웨어) 가속을 켜면 볼 수 있습니다."
 
   async function enterThree() {
+    const probe = document.createElement("canvas").getContext("webgl2")
+    if (!probe) return notice(NO_WEBGL)
+    probe.getExtension("WEBGL_lose_context")?.loseContext()
     if (!root.classList.contains("garden-map--expanded")) onExpand()
     threeBtn!.disabled = true
     threeBtn!.textContent = "불러오는 중…"
@@ -992,9 +1064,26 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
       make = (await loadThree()) as FGFactory
     } catch {
       threeBtn!.disabled = false
-      threeBtn!.textContent = "3D를 불러오지 못함"
+      threeBtn!.textContent = "3D로 보기"
+      notice("3D 보기에 필요한 파일을 받지 못했습니다. 네트워크나 광고 차단 설정을 확인하고 다시 눌러 주세요.")
       return
     }
+    threeBtn!.disabled = false
+    // Closed (or left the page) while the library was loading.
+    if (!root.isConnected || !root.classList.contains("garden-map--expanded")) {
+      threeBtn!.textContent = "3D로 보기"
+      return
+    }
+    try {
+      openThree(make)
+    } catch {
+      frame.querySelectorAll(".garden-map__three, .garden-map__three-labels").forEach((e) => e.remove())
+      leaveThree()
+      notice(NO_WEBGL)
+    }
+  }
+
+  function openThree(make: FGFactory) {
     hideCard()
     hovered = undefined
     const box = document.createElement("div")
@@ -1028,7 +1117,12 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
     // With a note held (or a topic chosen), everything else shrinks to faint
     // specks and unrelated links disappear, so the held note's links stand out.
     const recolor = () =>
-      g.nodeColor(nodeColor).nodeVal(nodeVal).linkColor(linkColor).linkVisibility(linkVisible)
+      g
+        .nodeColor(nodeColor)
+        .nodeVal(nodeVal)
+        .linkColor(linkColor)
+        .linkVisibility(linkVisible)
+        .linkOpacity(focusSet() ? 0.6 : 0.28)
     const nodeVal = (n: T3) => (inFocus(n) ? n.node.r ** 2 : Math.max(n.node.r ** 2 * 0.12, 0.6))
     const linkVisible = (l: { source: T3; target: T3 }) => {
       const f = focusSet()
@@ -1037,13 +1131,6 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
     const nodeColor = (n: T3) => (inFocus(n) ? colors.cat[n.node.cat] : colors.edge)
     const linkColor = (l: { source: T3; target: T3 }) =>
       inFocus(l.source) && inFocus(l.target) ? colors.edgeStrong : colors.edge
-    // Fly the camera to a node, keeping the same direction from the centre.
-    const flyTo = (n: T3, dist: number) => {
-      const len = Math.hypot(n.x ?? 0, n.y ?? 0, n.z ?? 1) || 1
-      const k = 1 + dist / len
-      g.cameraPosition({ x: (n.x ?? 0) * k, y: (n.y ?? 0) * k, z: (n.z ?? 1) * k }, n, 700)
-    }
-
     let dwell3 = 0
     let cardTimer = 0
     // Hold a note: keep its card and colours, and when some of its linked notes are
@@ -1071,6 +1158,16 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
         place()
         return
       }
+      frameNodes(members, 700)
+      window.clearTimeout(cardTimer)
+      cardTimer = window.setTimeout(place, 720)
+    }
+
+    // Move the camera, along the current view direction, to where `members` fit.
+    // `tight` below 1 moves in closer than a full sphere around them needs.
+    function frameNodes(members: T3[], ms: number, tight = 1) {
+      const fw = frame.clientWidth
+      const fh = frame.clientHeight
       const c = { x: 0, y: 0, z: 0 }
       for (const m of members) {
         c.x += (m.x ?? 0) / members.length
@@ -1085,14 +1182,17 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
       let dir = { x: cam.x - c.x, y: cam.y - c.y, z: cam.z - c.z }
       const len = Math.hypot(dir.x, dir.y, dir.z)
       dir = len > 1e-6 ? { x: dir.x / len, y: dir.y / len, z: dir.z / len } : { x: 0, y: 0, z: 1 }
-      // The library's camera has a 40° vertical field of view; a narrow frame has
-      // an even narrower horizontal one.
-      const vfov = (40 * Math.PI) / 180
+      // A narrow frame sees less sideways than up and down.
+      const vfov = (g.camera().fov * Math.PI) / 180
       const hfov = 2 * Math.atan(Math.tan(vfov / 2) * (fw / fh))
-      const dist = (radius / Math.sin(Math.min(vfov, hfov) / 2)) * 1.1
-      g.cameraPosition({ x: c.x + dir.x * dist, y: c.y + dir.y * dist, z: c.z + dir.z * dist }, c, 700)
-      window.clearTimeout(cardTimer)
-      cardTimer = window.setTimeout(place, 720)
+      const dist = (radius / Math.sin(Math.min(vfov, hfov) / 2)) * 1.1 * tight
+      g.cameraPosition({ x: c.x + dir.x * dist, y: c.y + dir.y * dist, z: c.z + dir.z * dist }, c, ms)
+    }
+    // Everything but the few farthest stragglers, so the main body fills the frame.
+    const fitAll = (ms: number) => {
+      const far = (n: T3) => Math.hypot(n.x ?? 0, n.y ?? 0, n.z ?? 0)
+      const body = [...nodes].sort((a, b) => far(a) - far(b)).slice(0, Math.ceil(nodes.length * 0.94))
+      frameNodes(body, ms, 0.86)
     }
 
     const g = make({ controlType: "orbit" })(box)
@@ -1101,16 +1201,19 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
       .backgroundColor(colors.surface)
       .showNavInfo(false)
       .nodeLabel(() => "")
-      .nodeRelSize(1.6)
-      .nodeResolution(12)
+      .nodeRelSize(1.65)
+      .nodeResolution(16)
       .nodeVal(nodeVal)
       .linkVisibility(linkVisible)
       .nodeOpacity(0.95)
       .nodeColor(nodeColor)
       .linkColor(linkColor)
-      .linkOpacity(0.4)
-      .warmupTicks(80)
-      .cooldownTicks(120)
+      .linkOpacity(0.28)
+      .enableNodeDrag(false)
+      // Settled before the first frame, like the 2D map: nothing drifts under the
+      // pointer or the labels.
+      .warmupTicks(220)
+      .cooldownTicks(1)
       .graphData({ nodes, links })
       .onNodeHover((n) => {
         box.style.cursor = n ? "pointer" : "grab"
@@ -1150,17 +1253,52 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
         hideCard()
         recolor()
       })
+    // Same idea as the 2D layout: hubs push apart into territories, and a pull
+    // towards the middle keeps loosely linked topics from drifting off.
+    g.d3Force("charge")?.strength((n: T3) => -26 - n.node.degree * 5).distanceMax(420)
+    g.d3Force("link")?.distance(
+      (l: { source: T3; target: T3 }) => 14 + Math.min(l.source.node.r, l.target.node.r) * 3,
+    )
+    type Body = T3 & { vx: number; vy: number; vz: number }
+    let bodies: Body[] = []
+    const gravity = Object.assign(
+      (alpha: number) => {
+        for (const b of bodies) {
+          b.vx -= (b.x ?? 0) * 0.09 * alpha
+          b.vy -= (b.y ?? 0) * 0.09 * alpha
+          b.vz -= (b.z ?? 0) * 0.09 * alpha
+        }
+      },
+      { initialize: (ns: Body[]) => (bodies = ns) },
+    )
+    g.d3Force("gravity", gravity)
+
+    // Mostly even light, so a dot has the colour the legend shows.
+    for (const l of g.lights()) {
+      if (l.isAmbientLight) l.color.set("#ffffff")
+      l.intensity = l.isAmbientLight ? 2.6 : 1
+    }
+
+    // Haze: dots and links farther from the camera fade towards the background,
+    // which is what makes near and far readable in a still picture.
+    const fogColor = g.lights()[0]?.color.clone().set(colors.surface)
+    const fog = { isFog: true, name: "", color: fogColor, near: 1, far: 1e6 }
+    if (fogColor) g.scene().fog = fog
+    let spread = 200
+
     let fitted = false
     g.onEngineStop(() => {
       if (fitted) return
       fitted = true
-      g.zoomToFit(400, 30)
+      const dists = nodes.map((n) => Math.hypot(n.x ?? 0, n.y ?? 0, n.z ?? 0)).sort((a, b) => a - b)
+      spread = dists[Math.floor(dists.length * 0.94)] || 200
+      fitAll(0)
     })
 
     // Titles float beside their dots. Hundreds would bury each other, so each frame
     // places them by priority into free spots only: the hovered or clicked note, the
-    // focused topic, hubs, then notes nearest the camera. Zooming in on an area
-    // therefore brings out the titles there.
+    // focused topic, hubs, then notes near the camera. From afar only topics are
+    // named; zooming in on an area brings out the titles there.
     const tags = new Map<string, HTMLSpanElement>()
     for (const n of nodes) {
       const t = document.createElement("span")
@@ -1189,14 +1327,25 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
       const fw = frame.clientWidth
       const fh = frame.clientHeight
       const cam = g.cameraPosition()
+      const look = g.controls().target
+      const view = { x: look.x - cam.x, y: look.y - cam.y, z: look.z - cam.z }
+      const centre = Math.hypot(cam.x, cam.y, cam.z)
+      fog.near = Math.max(1, centre - spread * 0.5)
+      fog.far = centre + spread * 2.1
       const focus = focusSet()
       const cands: { n: T3; x: number; y: number; prio: number }[] = []
       for (const n of nodes) {
+        const dx = (n.x ?? 0) - cam.x
+        const dy = (n.y ?? 0) - cam.y
+        const dz = (n.z ?? 0) - cam.z
+        // Behind the camera: the projection would mirror it back onto the screen.
+        if (dx * view.x + dy * view.y + dz * view.z <= 0) continue
         const p = g.graph2ScreenCoords(n.x ?? 0, n.y ?? 0, n.z ?? 0)
         if (p.x < 0 || p.y < 0 || p.x > fw || p.y > fh) continue
-        const dist = Math.hypot((n.x ?? 0) - cam.x, (n.y ?? 0) - cam.y, (n.z ?? 0) - cam.z)
+        const dist = Math.hypot(dx, dy, dz)
         let prio = 1000 / (1 + dist) // nearer first
         if (focus && !focus.has(n.id)) continue
+        if (!focus && n.node.cat !== "hub" && dist > spread * 1.1) continue
         if (n.node === hovered || n.node === pinned) prio += 3000
         else if (n.node === topicFocus) prio += 2000
         else if (n.node.cat === "hub") prio += 1000
@@ -1209,7 +1358,8 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
       for (const c of cands) {
         if (shown.size >= cap && c.prio < 2000) break
         const w = widths.get(c.n.id)!
-        const box: Box = [c.x - w / 2, c.y + 6, w, 18]
+        // Names near the edge slide inwards instead of being cut off.
+        const box: Box = [Math.max(2, Math.min(c.x - w / 2, fw - w - 2)), c.y + 6, w, 18]
         if (c.prio < 3000 && placed.some((b) => hit(b, box))) continue
         placed.push(box)
         shown.add(c.n.id)
@@ -1230,10 +1380,17 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
     threeView = {
       refresh() {
         g.backgroundColor(colors.surface)
+        fogColor?.set(colors.surface)
+        hideCard()
+        hovered = undefined
         recolor()
-        const hub = topicFocus && byId.get(topicFocus.id)
-        if (hub) flyTo(hub, 170)
+        if (topicFocus) {
+          const ids = neighbors.get(topicFocus.id)!
+          frameNodes(nodes.filter((n) => n.node === topicFocus || ids.has(n.id)), 700, 0.85)
+        }
       },
+      recolor,
+      fitAll: () => fitAll(700),
       destroy() {
         window.clearTimeout(dwell3)
         window.clearTimeout(cardTimer)
@@ -1241,14 +1398,15 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
         ro.disconnect()
         box.removeEventListener("pointermove", onPointer)
         box.removeEventListener("pointerdown", onPointer)
+        const gl = g.renderer()
         g._destructor()
+        // Browsers allow only a few live WebGL contexts; give this one back.
+        gl.forceContextLoss()
         box.remove()
         labels.remove()
       },
     }
-    threeBtn!.disabled = false
     threeBtn!.textContent = "2D로 보기"
-    resetBtn.hidden = true
   }
 
   function leaveThree() {
@@ -1260,7 +1418,6 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
     hideCard()
     hovered = undefined
     threeBtn!.textContent = "3D로 보기"
-    resetBtn.hidden = false
     resize()
   }
 
@@ -1293,8 +1450,10 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
     threeView = undefined
     window.clearTimeout(hideTimer)
     window.clearTimeout(focusTimer)
+    window.clearTimeout(noticeTimer)
     cancelAnimationFrame(anim)
     observer.disconnect()
+    window.removeEventListener("scroll", onScroll)
     document.removeEventListener("themechange", onTheme)
     document.removeEventListener("keydown", onKey)
     document.documentElement.classList.remove("garden-map-lock")
