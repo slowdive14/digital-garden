@@ -2306,8 +2306,24 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "Day09_04.3 딕셔너리 중 리스트와 딕셔너리 중첩 구분": {
+      "title": "Day09_04.3 딕셔너리 중 리스트와 딕셔너리 중첩 구분",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "Day10_04.5 중 가변 자료형 복사와 copy()": {
+      "title": "Day10_04.5 중 가변 자료형 복사와 copy()",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-22T23:54:10.689Z"
+  "lastAutoClassified": "2026-12-23T23:58:33.601Z"
 }
