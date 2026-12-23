@@ -14,6 +14,7 @@ import {
 import { select } from "d3-selection"
 import { zoom as d3zoom, zoomIdentity, type ZoomTransform } from "d3-zoom"
 import topicsConfig from "../garden.topics.json"
+import { dotRadius, FOV, settle, view3d, type Link3, type Node3 } from "./view3d"
 
 type IndexEntry = { title?: string; links?: string[]; content?: string; filePath?: string }
 declare const fetchData: Promise<Record<string, IndexEntry>>
@@ -133,37 +134,6 @@ function makeExcerpt(text: string): string {
   const joined = lines.join(" ").replace(/\s+/g, " ").trim()
   // Long enough to fill the preview slot beside a note; the floating card clamps it.
   return joined.length > 320 ? joined.slice(0, 319).trimEnd() + "…" : joined
-}
-
-// Two hosts: some networks and blockers stop one of them.
-const THREE_D_SRC = [
-  "https://cdn.jsdelivr.net/npm/3d-force-graph@1.80.1/dist/3d-force-graph.min.js",
-  "https://unpkg.com/3d-force-graph@1.80.1/dist/3d-force-graph.min.js",
-]
-let threeLib: Promise<unknown> | undefined
-
-// The 3D library is large, so it loads only when someone asks for the 3D view.
-function loadThree(): Promise<unknown> {
-  threeLib ??= new Promise((resolve, reject) => {
-    const g = window as unknown as { ForceGraph3D?: unknown }
-    if (g.ForceGraph3D) return resolve(g.ForceGraph3D)
-    const attempt = (i: number) => {
-      const el = document.createElement("script")
-      el.src = THREE_D_SRC[i]
-      el.async = true
-      const failed = () => {
-        el.remove()
-        if (i + 1 < THREE_D_SRC.length) return attempt(i + 1)
-        threeLib = undefined
-        reject(new Error("3D library did not load"))
-      }
-      el.onload = () => (g.ForceGraph3D ? resolve(g.ForceGraph3D) : failed())
-      el.onerror = failed
-      document.head.append(el)
-    }
-    attempt(0)
-  })
-  return threeLib
 }
 
 // Relative path from the current page to the site root (Quartz uses relative links).
@@ -997,93 +967,29 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
   document.addEventListener("keydown", onKey)
 
   // ---- 3D view (home map, "3D로 보기"): drag to turn, wheel or pinch to zoom.
-  type T3 = { id: string; node: GNode; x?: number; y?: number; z?: number }
-  type FG = {
-    width(n: number): FG
-    height(n: number): FG
-    backgroundColor(c: string): FG
-    graphData(d: unknown): FG
-    nodeVal(f: (n: T3) => number): FG
-    nodeRelSize(n: number): FG
-    nodeOpacity(n: number): FG
-    nodeResolution(n: number): FG
-    nodeColor(f: (n: T3) => string): FG
-    nodeLabel(f: () => string): FG
-    enableNodeDrag(b: boolean): FG
-    d3Force(name: string): Force3 | undefined
-    d3Force(name: string, f: unknown): FG
-    lights(): { isAmbientLight?: boolean; intensity: number; color: Color3 }[]
-    scene(): { fog: unknown }
-    controls(): { target: { x: number; y: number; z: number } }
-    camera(): { fov: number }
-    renderer(): { forceContextLoss(): void }
-    linkColor(f: (l: { source: T3; target: T3 }) => string): FG
-    linkVisibility(f: (l: { source: T3; target: T3 }) => boolean): FG
-    linkOpacity(n: number): FG
-    showNavInfo(b: boolean): FG
-    warmupTicks(n: number): FG
-    cooldownTicks(n: number): FG
-    onNodeHover(f: (n: T3 | null) => void): FG
-    onNodeClick(f: (n: T3) => void): FG
-    onBackgroundClick(f: () => void): FG
-    onEngineStop(f: () => void): FG
-    cameraPosition(): { x: number; y: number; z: number }
-    cameraPosition(p: object, look?: object, ms?: number): FG
-    graph2ScreenCoords(x: number, y: number, z: number): { x: number; y: number }
-    _destructor(): void
-  }
-  type Color3 = { set(c: string): Color3; clone(): Color3 }
-  type Force3 = { strength(f: unknown): Force3; distance(f: unknown): Force3; distanceMax(n: number): Force3 }
-  type FGFactory = (opts?: object) => (el: HTMLElement) => FG
+  type T3 = Node3 & { node: GNode }
   let threeView: { refresh(): void; recolor(): void; fitAll(): void; destroy(): void } | undefined
 
-  // A line over the map when 3D cannot open, instead of a button that just stops.
-  let noticeTimer = 0
-  function notice(text: string) {
-    frame.querySelector(".garden-map__notice")?.remove()
-    window.clearTimeout(noticeTimer)
-    const p = document.createElement("p")
-    p.className = "garden-map__notice"
-    p.setAttribute("role", "status")
-    p.textContent = text
-    frame.append(p)
-    noticeTimer = window.setTimeout(() => p.remove(), 9000)
+  // The layout is worked out once and kept while the page is open.
+  let settled: { nodes: T3[]; links: Link3<T3>[] } | undefined
+  function settle3() {
+    if (settled) return settled
+    const nodes: T3[] = layout.nodes.map((n) => ({ id: n.id, node: n, x: 0, y: 0, z: 0 }))
+    const of = new Map(nodes.map((n) => [n.id, n]))
+    const links = layout.links.map((l) => ({ source: of.get(l.source.id)!, target: of.get(l.target.id)! }))
+    // Same idea as the 2D layout: hubs push apart into territories, and a pull
+    // towards the middle keeps loosely linked topics from drifting off.
+    settle(nodes, links, {
+      charge: (n) => -26 - n.node.degree * 5,
+      distance: (l) => 14 + Math.min(l.source.node.r, l.target.node.r) * 3,
+      gravity: 0.09,
+      ticks: 220,
+    })
+    return (settled = { nodes, links })
   }
-  const NO_WEBGL =
-    "이 브라우저에서는 3D를 그릴 수 없습니다. 브라우저 설정에서 그래픽(하드웨어) 가속을 켜면 볼 수 있습니다."
 
-  async function enterThree() {
-    const probe = document.createElement("canvas").getContext("webgl2")
-    if (!probe) return notice(NO_WEBGL)
-    probe.getExtension("WEBGL_lose_context")?.loseContext()
+  function enterThree() {
     if (!root.classList.contains("garden-map--expanded")) onExpand()
-    threeBtn!.disabled = true
-    threeBtn!.textContent = "불러오는 중…"
-    let make: FGFactory
-    try {
-      make = (await loadThree()) as FGFactory
-    } catch {
-      threeBtn!.disabled = false
-      threeBtn!.textContent = "3D로 보기"
-      notice("3D 보기에 필요한 파일을 받지 못했습니다. 네트워크나 광고 차단 설정을 확인하고 다시 눌러 주세요.")
-      return
-    }
-    threeBtn!.disabled = false
-    // Closed (or left the page) while the library was loading.
-    if (!root.isConnected || !root.classList.contains("garden-map--expanded")) {
-      threeBtn!.textContent = "3D로 보기"
-      return
-    }
-    try {
-      openThree(make)
-    } catch {
-      frame.querySelectorAll(".garden-map__three, .garden-map__three-labels").forEach((e) => e.remove())
-      leaveThree()
-      notice(NO_WEBGL)
-    }
-  }
-
-  function openThree(make: FGFactory) {
     hideCard()
     hovered = undefined
     const box = document.createElement("div")
@@ -1094,13 +1000,11 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
     canvas.hidden = true
     root.classList.add("garden-map--3d")
 
-    const nodes: T3[] = layout.nodes.map((n) => ({ id: n.id, node: n }))
+    const { nodes, links } = settle3()
     const byId = new Map(nodes.map((n) => [n.id, n]))
-    const links = layout.links.map((l) => ({ source: l.source.id, target: l.target.id }))
-    const inFocus = (n: T3) => {
-      const f = focusSet()
-      return !f || f.has(n.id)
-    }
+    // Worked out once per change, not for every link of every frame.
+    let focusNow = focusSet()
+    const inFocus = (n: T3) => !focusNow || focusNow.has(n.id)
     let pointer: [number, number] = [0, 0]
     // Touch screens have no hover. Their last touch point stays behind as a
     // "hover", so a node under the button that opened 3D got held by itself.
@@ -1116,21 +1020,11 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
 
     // With a note held (or a topic chosen), everything else shrinks to faint
     // specks and unrelated links disappear, so the held note's links stand out.
-    const recolor = () =>
-      g
-        .nodeColor(nodeColor)
-        .nodeVal(nodeVal)
-        .linkColor(linkColor)
-        .linkVisibility(linkVisible)
-        .linkOpacity(focusSet() ? 0.6 : 0.28)
-    const nodeVal = (n: T3) => (inFocus(n) ? n.node.r ** 2 : Math.max(n.node.r ** 2 * 0.12, 0.6))
-    const linkVisible = (l: { source: T3; target: T3 }) => {
-      const f = focusSet()
-      return !f || (f.has(l.source.id) && f.has(l.target.id))
+    const recolor = () => {
+      focusNow = focusSet()
+      g.redraw()
     }
-    const nodeColor = (n: T3) => (inFocus(n) ? colors.cat[n.node.cat] : colors.edge)
-    const linkColor = (l: { source: T3; target: T3 }) =>
-      inFocus(l.source) && inFocus(l.target) ? colors.edgeStrong : colors.edge
+    const size = (r: number) => Math.cbrt(r * r) * 1.65
     let dwell3 = 0
     let cardTimer = 0
     // Hold a note: keep its card and colours, and when some of its linked notes are
@@ -1146,12 +1040,12 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
       const fh = frame.clientHeight
       const pad = 24
       const offScreen = members.some((m) => {
-        const s = g.graph2ScreenCoords(m.x ?? 0, m.y ?? 0, m.z ?? 0)
-        return s.x < pad || s.y < pad || s.x > fw - pad || s.y > fh - pad
+        const s = g.project(m)
+        return s.depth <= 0 || s.x < pad || s.y < pad || s.x > fw - pad || s.y > fh - pad
       })
       const place = () => {
         if (pinned !== n.node) return
-        const s = g.graph2ScreenCoords(n.x ?? 0, n.y ?? 0, n.z ?? 0)
+        const s = g.project(n)
         showCard(n.node, s.x, s.y)
       }
       if (!offScreen && !always) {
@@ -1170,52 +1064,49 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
       const fh = frame.clientHeight
       const c = { x: 0, y: 0, z: 0 }
       for (const m of members) {
-        c.x += (m.x ?? 0) / members.length
-        c.y += (m.y ?? 0) / members.length
-        c.z += (m.z ?? 0) / members.length
+        c.x += m.x / members.length
+        c.y += m.y / members.length
+        c.z += m.z / members.length
       }
       let radius = 10
       for (const m of members) {
-        radius = Math.max(radius, Math.hypot((m.x ?? 0) - c.x, (m.y ?? 0) - c.y, (m.z ?? 0) - c.z) + 4)
+        radius = Math.max(radius, Math.hypot(m.x - c.x, m.y - c.y, m.z - c.z) + 4)
       }
-      const cam = g.cameraPosition()
+      const cam = g.eye()
       let dir = { x: cam.x - c.x, y: cam.y - c.y, z: cam.z - c.z }
       const len = Math.hypot(dir.x, dir.y, dir.z)
       dir = len > 1e-6 ? { x: dir.x / len, y: dir.y / len, z: dir.z / len } : { x: 0, y: 0, z: 1 }
       // A narrow frame sees less sideways than up and down.
-      const vfov = (g.camera().fov * Math.PI) / 180
+      const vfov = FOV
       const hfov = 2 * Math.atan(Math.tan(vfov / 2) * (fw / fh))
       const dist = (radius / Math.sin(Math.min(vfov, hfov) / 2)) * 1.1 * tight
-      g.cameraPosition({ x: c.x + dir.x * dist, y: c.y + dir.y * dist, z: c.z + dir.z * dist }, c, ms)
+      g.moveTo({ x: c.x + dir.x * dist, y: c.y + dir.y * dist, z: c.z + dir.z * dist }, c, ms)
     }
     // Everything but the few farthest stragglers, so the main body fills the frame.
     const fitAll = (ms: number) => {
-      const far = (n: T3) => Math.hypot(n.x ?? 0, n.y ?? 0, n.z ?? 0)
+      const far = (n: T3) => Math.hypot(n.x, n.y, n.z)
       const body = [...nodes].sort((a, b) => far(a) - far(b)).slice(0, Math.ceil(nodes.length * 0.94))
       frameNodes(body, ms, 0.86)
     }
 
-    const g = make({ controlType: "orbit" })(box)
-      .width(frame.clientWidth)
-      .height(frame.clientHeight)
-      .backgroundColor(colors.surface)
-      .showNavInfo(false)
-      .nodeLabel(() => "")
-      .nodeRelSize(1.65)
-      .nodeResolution(16)
-      .nodeVal(nodeVal)
-      .linkVisibility(linkVisible)
-      .nodeOpacity(0.95)
-      .nodeColor(nodeColor)
-      .linkColor(linkColor)
-      .linkOpacity(0.28)
-      .enableNodeDrag(false)
-      // Settled before the first frame, like the 2D map: nothing drifts under the
-      // pointer or the labels.
-      .warmupTicks(220)
-      .cooldownTicks(1)
-      .graphData({ nodes, links })
-      .onNodeHover((n) => {
+    const g = view3d<T3>(box, {
+      nodes,
+      links,
+      node: (n) => {
+        const on = inFocus(n)
+        return {
+          r: size(on ? n.node.r : Math.max(n.node.r * 0.35, 0.8)),
+          color: on ? colors.cat[n.node.cat] : colors.edge,
+          square: n.node.cat === "cs",
+        }
+      },
+      link: (l) => {
+        if (!focusNow) return { color: colors.edgeStrong, alpha: 0.28 }
+        return inFocus(l.source) && inFocus(l.target) ? { color: colors.edgeStrong, alpha: 0.7 } : undefined
+      },
+      surface: () => colors.surface,
+      onDraw: () => placeNames(),
+      onHover: (n) => {
         box.style.cursor = n ? "pointer" : "grab"
         window.clearTimeout(dwell3)
         if (pointerKind !== "mouse") return
@@ -1231,14 +1122,20 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
           hovered = pinned
           if (pinned) {
             const p = byId.get(pinned.id)!
-            const s = g.graph2ScreenCoords(p.x ?? 0, p.y ?? 0, p.z ?? 0)
+            const s = g.project(p)
             if (cardNode !== pinned) showCard(pinned, s.x, s.y)
           } else hideCard(250)
         }
         recolor()
-      })
-      .onNodeClick((n) => {
+      },
+      onClick: (n) => {
         window.clearTimeout(dwell3)
+        if (!n) {
+          hovered = undefined
+          hideCard()
+          recolor()
+          return
+        }
         // Clicking the held note again lets it go.
         if (pinned === n.node) {
           hideCard()
@@ -1247,53 +1144,9 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
           return
         }
         hold3(n, true)
-      })
-      .onBackgroundClick(() => {
-        hovered = undefined
-        hideCard()
-        recolor()
-      })
-    // Same idea as the 2D layout: hubs push apart into territories, and a pull
-    // towards the middle keeps loosely linked topics from drifting off.
-    g.d3Force("charge")?.strength((n: T3) => -26 - n.node.degree * 5).distanceMax(420)
-    g.d3Force("link")?.distance(
-      (l: { source: T3; target: T3 }) => 14 + Math.min(l.source.node.r, l.target.node.r) * 3,
-    )
-    type Body = T3 & { vx: number; vy: number; vz: number }
-    let bodies: Body[] = []
-    const gravity = Object.assign(
-      (alpha: number) => {
-        for (const b of bodies) {
-          b.vx -= (b.x ?? 0) * 0.09 * alpha
-          b.vy -= (b.y ?? 0) * 0.09 * alpha
-          b.vz -= (b.z ?? 0) * 0.09 * alpha
-        }
       },
-      { initialize: (ns: Body[]) => (bodies = ns) },
-    )
-    g.d3Force("gravity", gravity)
-
-    // Mostly even light, so a dot has the colour the legend shows.
-    for (const l of g.lights()) {
-      if (l.isAmbientLight) l.color.set("#ffffff")
-      l.intensity = l.isAmbientLight ? 2.6 : 1
-    }
-
-    // Haze: dots and links farther from the camera fade towards the background,
-    // which is what makes near and far readable in a still picture.
-    const fogColor = g.lights()[0]?.color.clone().set(colors.surface)
-    const fog = { isFog: true, name: "", color: fogColor, near: 1, far: 1e6 }
-    if (fogColor) g.scene().fog = fog
-    let spread = 200
-
-    let fitted = false
-    g.onEngineStop(() => {
-      if (fitted) return
-      fitted = true
-      const dists = nodes.map((n) => Math.hypot(n.x ?? 0, n.y ?? 0, n.z ?? 0)).sort((a, b) => a - b)
-      spread = dists[Math.floor(dists.length * 0.94)] || 200
-      fitAll(0)
     })
+    const spread = g.spread
 
     // Titles float beside their dots. Hundreds would bury each other, so each frame
     // places them by priority into free spots only: the hovered or clicked note, the
@@ -1318,38 +1171,24 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
     type Box = [number, number, number, number]
     const hit = (a: Box, b: Box) =>
       a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3]
-    let raf = 0
-    let frameNo = 0
-    const tick = () => {
-      raf = requestAnimationFrame(tick)
-      // Every other frame is plenty for labels and halves the work.
-      if (frameNo++ % 2) return
+    // Runs after every drawing of the view, so names move with their dots.
+    function placeNames() {
       const fw = frame.clientWidth
       const fh = frame.clientHeight
-      const cam = g.cameraPosition()
-      const look = g.controls().target
-      const view = { x: look.x - cam.x, y: look.y - cam.y, z: look.z - cam.z }
-      const centre = Math.hypot(cam.x, cam.y, cam.z)
-      fog.near = Math.max(1, centre - spread * 0.5)
-      fog.far = centre + spread * 2.1
-      const focus = focusSet()
+      const cam = g.eye()
+      const focus = focusNow
       const cands: { n: T3; x: number; y: number; prio: number }[] = []
       for (const n of nodes) {
-        const dx = (n.x ?? 0) - cam.x
-        const dy = (n.y ?? 0) - cam.y
-        const dz = (n.z ?? 0) - cam.z
-        // Behind the camera: the projection would mirror it back onto the screen.
-        if (dx * view.x + dy * view.y + dz * view.z <= 0) continue
-        const p = g.graph2ScreenCoords(n.x ?? 0, n.y ?? 0, n.z ?? 0)
-        if (p.x < 0 || p.y < 0 || p.x > fw || p.y > fh) continue
-        const dist = Math.hypot(dx, dy, dz)
+        const p = g.project(n)
+        if (p.depth <= 0 || p.x < 0 || p.y < 0 || p.x > fw || p.y > fh) continue
+        const dist = Math.hypot(n.x - cam.x, n.y - cam.y, n.z - cam.z)
         let prio = 1000 / (1 + dist) // nearer first
         if (focus && !focus.has(n.id)) continue
         if (!focus && n.node.cat !== "hub" && dist > spread * 1.1) continue
         if (n.node === hovered || n.node === pinned) prio += 3000
         else if (n.node === topicFocus) prio += 2000
         else if (n.node.cat === "hub") prio += 1000
-        cands.push({ n, x: p.x, y: p.y, prio })
+        cands.push({ n, x: p.x, y: p.y + dotRadius(size(n.node.r), p.k), prio })
       }
       cands.sort((a, b) => b.prio - a.prio)
       const placed: Box[] = []
@@ -1359,7 +1198,7 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
         if (shown.size >= cap && c.prio < 2000) break
         const w = widths.get(c.n.id)!
         // Names near the edge slide inwards instead of being cut off.
-        const box: Box = [Math.max(2, Math.min(c.x - w / 2, fw - w - 2)), c.y + 6, w, 18]
+        const box: Box = [Math.max(2, Math.min(c.x - w / 2, fw - w - 2)), c.y + 1, w, 18]
         if (c.prio < 3000 && placed.some((b) => hit(b, box))) continue
         placed.push(box)
         shown.add(c.n.id)
@@ -1368,19 +1207,18 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
       }
       for (const [id, t] of tags) t.hidden = !shown.has(id)
     }
-    raf = requestAnimationFrame(tick)
-    const ro = new ResizeObserver(() => g.width(frame.clientWidth).height(frame.clientHeight))
+    g.resize(frame.clientWidth, frame.clientHeight)
+    fitAll(0)
+    const ro = new ResizeObserver(() => g.resize(frame.clientWidth, frame.clientHeight))
     ro.observe(frame)
 
     screenOf = (n: GNode) => {
       const t = byId.get(n.id)!
-      const p = g.graph2ScreenCoords(t.x ?? 0, t.y ?? 0, t.z ?? 0)
+      const p = g.project(t)
       return [p.x, p.y]
     }
     threeView = {
       refresh() {
-        g.backgroundColor(colors.surface)
-        fogColor?.set(colors.surface)
         hideCard()
         hovered = undefined
         recolor()
@@ -1394,14 +1232,10 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
       destroy() {
         window.clearTimeout(dwell3)
         window.clearTimeout(cardTimer)
-        cancelAnimationFrame(raf)
         ro.disconnect()
         box.removeEventListener("pointermove", onPointer)
         box.removeEventListener("pointerdown", onPointer)
-        const gl = g.renderer()
-        g._destructor()
-        // Browsers allow only a few live WebGL contexts; give this one back.
-        gl.forceContextLoss()
+        g.destroy()
         box.remove()
         labels.remove()
       },
@@ -1423,7 +1257,7 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
 
   threeBtn?.addEventListener("click", () => {
     if (threeView) leaveThree()
-    else void enterThree()
+    else enterThree()
   })
 
   const onTheme = () => {
@@ -1450,7 +1284,6 @@ function mount(root: HTMLElement, layout: Layout, mode: "global" | "local") {
     threeView = undefined
     window.clearTimeout(hideTimer)
     window.clearTimeout(focusTimer)
-    window.clearTimeout(noticeTimer)
     cancelAnimationFrame(anim)
     observer.disconnect()
     window.removeEventListener("scroll", onScroll)
