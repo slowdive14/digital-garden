@@ -77,7 +77,8 @@ article h4 {
 // markers lighter than the words.
 article {
   // (The map inside an article brings its own lists and links.)
-  :is(ul, ol):not(.garden-map *) {
+  // :where keeps this weaker than the lists styled by name below.
+  :is(ul, ol):where(:not(.garden-map *)) {
     padding-left: 1.35rem;
   }
 
@@ -531,5 +532,183 @@ body[data-slug="index"] .toc {
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: var(--lightgray) transparent;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Light theme: pastel paper. Colour comes in whole areas, each with a reason:
+// the topic menu is the green of the garden, and a note's title sits on the
+// pastel of its kind, the same hue as its dot on the map. Text stays on white.
+// The dark theme keeps its plain surface.
+
+// Room between the menu and the text, in both themes, so nothing shifts between them.
+@media (min-width: 801px) {
+  #quartz-body .center,
+  #quartz-body footer {
+    box-sizing: border-box;
+    padding-left: 1.75rem;
+  }
+}
+
+:root:not([saved-theme="dark"]) {
+  --wash-menu: #e8f4ec;
+  --wash-permanent: #e3eefc;
+  --wash-opinion: #fdeed6;
+  --wash-clinical: #fbe5ef;
+  --wash-cs: #dbf3ee;
+  --wash-hub: #ece8fb;
+  --wash-other: #eef0ee;
+  --gm-surface: #f7faff;
+
+  // The menu's colour runs on to the edge of the window. A border image paints
+  // outside the box without making the page wider.
+  #quartz-body .sidebar.left {
+    border-image: conic-gradient(var(--wash-menu) 0 0) fill 0 / 0 / 0 0 0 100vw;
+  }
+
+  .search > .search-button {
+    border-color: transparent;
+    background: #fff;
+  }
+
+  .topic-nav a:is(:hover, .is-current) {
+    background: #fff;
+  }
+
+  // Title panel, in the colour of the note's kind.
+  body:not([data-slug="index"]) .page-header:has(.note-meta) {
+    --gray: #57625a;
+    --wash: var(--wash-other);
+
+    > .popover-hint {
+      padding: 1.6rem 1.8rem 1.3rem;
+      border-radius: 18px;
+      background: var(--wash);
+    }
+
+    &:has(.note-meta .kind-permanent) {
+      --wash: var(--wash-permanent);
+    }
+    &:has(.note-meta .kind-opinion) {
+      --wash: var(--wash-opinion);
+    }
+    &:has(.note-meta .kind-clinical) {
+      --wash: var(--wash-clinical);
+    }
+    &:has(.note-meta .kind-cs) {
+      --wash: var(--wash-cs);
+    }
+    &:has(.note-meta .kind-hub) {
+      --wash: var(--wash-hub);
+    }
+
+    .note-meta {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .note-meta__share {
+      border-color: transparent;
+      background: #fff;
+    }
+  }
+
+  // Kind names in the recent list become pastel tags.
+  .recent-kind {
+    padding: 0.05rem 0.55rem;
+    border-radius: 999px;
+    background: var(--wash-other);
+    color: var(--darkgray);
+    font-size: 0.76rem;
+  }
+  .kind-permanent ~ .recent-kind {
+    background: var(--wash-permanent);
+  }
+  .kind-opinion ~ .recent-kind {
+    background: var(--wash-opinion);
+  }
+  .kind-clinical ~ .recent-kind {
+    background: var(--wash-clinical);
+  }
+  .kind-cs ~ .recent-kind {
+    background: var(--wash-cs);
+  }
+
+  // Beside a note: the preview takes the pastel of the note it shows.
+  .garden-map__preview {
+    background: var(--wash-other);
+
+    &:has([style*="--gm-permanent"]) {
+      background: var(--wash-permanent);
+    }
+    &:has([style*="--gm-opinion"]) {
+      background: var(--wash-opinion);
+    }
+    &:has([style*="--gm-clinical"]) {
+      background: var(--wash-clinical);
+    }
+    &:has([style*="--gm-cs"]) {
+      background: var(--wash-cs);
+    }
+    &:has([style*="--gm-hub"]) {
+      background: var(--wash-hub);
+    }
+  }
+
+  body[data-slug="index"] {
+    // The bed of flowers is the map's own marks: a circle or a square on a stem.
+    .garden-hero {
+      --gray: #57625a;
+      margin-bottom: 1rem;
+      padding: 2.6rem 19rem 2.4rem 2.4rem;
+      border-radius: 24px;
+      background: var(--wash-hub) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 260 190%22 fill=%22none%22 stroke-linecap=%22round%22%3E%3Cg stroke=%22%238fbfa6%22 stroke-width=%222.5%22%3E%3Cpath d=%22M44 190C46 150 38 128 30 104%22/%3E%3Cpath d=%22M42 146c10-4 18-12 22-24%22/%3E%3Cpath d=%22M96 190C94 140 104 92 98 46%22/%3E%3Cpath d=%22M98 128c-12-4-20-14-24-28%22/%3E%3Cpath d=%22M99 98c12-3 22-12 26-26%22/%3E%3Cpath d=%22M156 190c2-34-6-60 4-88%22/%3E%3Cpath d=%22M156 150c12-2 20-10 25-22%22/%3E%3Cpath d=%22M212 190c-2-46 8-86-2-128%22/%3E%3Cpath d=%22M211 134c-10-3-18-12-21-24%22/%3E%3Cpath d=%22M213 104c10-3 18-10 22-22%22/%3E%3C/g%3E%3Cg fill=%22%23a9d3bb%22%3E%3Cpath d=%22M44 172c-14 2-22-4-27-14 13-2 22 3 27 14Z%22/%3E%3Cpath d=%22M96 166c14 1 23-6 27-17-14-1-23 5-27 17Z%22/%3E%3Cpath d=%22M156 176c-12 1-20-4-24-13 12-1 20 3 24 13Z%22/%3E%3Cpath d=%22M212 164c13 1 21-5 25-15-13-1-21 4-25 15Z%22/%3E%3C/g%3E%3Ccircle cx=%2230%22 cy=%2298%22 r=%2213%22 fill=%22%238db4ea%22/%3E%3Ccircle cx=%2266%22 cy=%22116%22 r=%228%22 fill=%22%23f2b968%22/%3E%3Ccircle cx=%2298%22 cy=%2236%22 r=%2216%22 fill=%22%23eda3c4%22/%3E%3Ccircle cx=%2272%22 cy=%2294%22 r=%229%22 fill=%22%238db4ea%22/%3E%3Ccircle cx=%22127%22 cy=%2266%22 r=%2210%22 fill=%22%23f2b968%22/%3E%3Crect x=%22149%22 y=%2282%22 width=%2222%22 height=%2222%22 rx=%224%22 fill=%22%237ccfc2%22/%3E%3Ccircle cx=%22184%22 cy=%22122%22 r=%228%22 fill=%22%23eda3c4%22/%3E%3Ccircle cx=%22209%22 cy=%2250%22 r=%2214%22 fill=%22%23f2b968%22/%3E%3Crect x=%22181%22 y=%2296%22 width=%2215%22 height=%2215%22 rx=%223%22 fill=%22%237ccfc2%22/%3E%3Ccircle cx=%22237%22 cy=%2276%22 r=%229%22 fill=%22%238db4ea%22/%3E%3C/svg%3E") no-repeat right 1.8rem bottom / auto 11.5rem;
+    }
+
+    .garden-lead {
+      font-size: clamp(1.75rem, 1.1rem + 2.2vw, 2.7rem);
+    }
+
+    .callout.quote {
+      padding: 1.2rem 1.3rem;
+      border-left: 0;
+      border-radius: 18px;
+      background: var(--wash-opinion);
+    }
+  }
+
+  @media (min-width: 801px) and (max-width: 1199px) {
+    body[data-slug="index"] .garden-hero {
+      padding: 2rem 13.5rem 1.8rem 1.8rem;
+      background-position: right 1rem bottom;
+      background-size: auto 8.6rem;
+    }
+
+    body[data-slug="index"] .garden-lead {
+      font-size: 1.9rem;
+    }
+  }
+
+  @media #{$mobile} {
+    #quartz-body .sidebar.left {
+      padding-bottom: 1rem;
+      border-image: conic-gradient(var(--wash-menu) 0 0) fill 0 / 0 / 0 100vw;
+    }
+
+    .topic-nav summary {
+      border-color: transparent;
+      background: #fff;
+    }
+
+    body:not([data-slug="index"]) .page-header:has(.note-meta) > .popover-hint {
+      padding: 1.2rem 1.2rem 1rem;
+    }
+
+    body[data-slug="index"] .garden-hero {
+      padding: 1.6rem 1.3rem 8.6rem;
+      background-position: right 1rem bottom;
+      background-size: auto 7.4rem;
+    }
   }
 }

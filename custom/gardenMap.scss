@@ -148,7 +148,7 @@
   height: 520px;
   border: 1px solid var(--lightgray);
   border-radius: 12px;
-  background: var(--light);
+  background: var(--gm-surface);
   overflow: hidden;
   // One finger scrolls the page; two fingers reach the map (gardenMap.inline.ts).
   touch-action: pan-y;
@@ -308,10 +308,10 @@
     padding: 0.05rem 0.35rem;
     // A halo, not a plate: the dots behind a name stay visible.
     text-shadow:
-      0 0 2px var(--light),
-      0 0 3px var(--light),
-      0 0 4px var(--light),
-      0 0 5px var(--light);
+      0 0 2px var(--gm-surface),
+      0 0 3px var(--gm-surface),
+      0 0 4px var(--gm-surface),
+      0 0 5px var(--gm-surface);
     color: var(--dark);
     font-size: 0.7rem;
     font-weight: 500;
