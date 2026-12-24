@@ -2322,8 +2322,17 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "Day11_05.3 중 try-except로 오류 처리": {
+      "title": "Day11_05.3 중 try-except로 오류 처리",
+      "hubs": [
+        "프로그래밍과 알고리즘",
+        "대처"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-23T23:58:33.601Z"
+  "lastAutoClassified": "2026-12-24T14:24:40.394Z"
 }
