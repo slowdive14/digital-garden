@@ -2331,8 +2331,40 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "Day14_06 중 for문과 while문 구분": {
+      "title": "Day14_06 중 for문과 while문 구분",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "Day14_06 중 while True와 break로 ATM 흐름도": {
+      "title": "Day14_06 중 while True와 break로 ATM 흐름도",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "Day14_06 중 while문과 continue 흐름도": {
+      "title": "Day14_06 중 while문과 continue 흐름도",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "버블 정렬": {
+      "title": "버블 정렬",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-24T14:24:40.394Z"
+  "lastAutoClassified": "2026-12-27T03:44:24.222Z"
 }
