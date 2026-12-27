@@ -2363,8 +2363,24 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "Day14_06 중 이중 while문 흐름도": {
+      "title": "Day14_06 중 이중 while문 흐름도",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "셸 정렬": {
+      "title": "셸 정렬",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-27T03:44:24.222Z"
+  "lastAutoClassified": "2026-12-27T23:42:49.390Z"
 }
