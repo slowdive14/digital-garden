@@ -2379,8 +2379,40 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "Day15_07 중 print와 return 차이": {
+      "title": "Day15_07 중 print와 return 차이",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "Day15_07 중 return이 필요한 이유 (밥 짓기)": {
+      "title": "Day15_07 중 return이 필요한 이유 (밥 짓기)",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "Day15_07 중 매개변수와 인수 차이": {
+      "title": "Day15_07 중 매개변수와 인수 차이",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "Day15_07 중 함수 두 개 연결해 할인 계산": {
+      "title": "Day15_07 중 함수 두 개 연결해 할인 계산",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-27T23:42:49.390Z"
+  "lastAutoClassified": "2026-12-28T14:03:56.358Z"
 }
