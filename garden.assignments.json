@@ -2428,8 +2428,24 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "Day15_07.2 중 함수를 돌려주는 함수": {
+      "title": "Day15_07.2 중 함수를 돌려주는 함수",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "Day16_07.3 중 kwargs와 items()로 하나씩 꺼내기": {
+      "title": "Day16_07.3 중 kwargs와 items()로 하나씩 꺼내기",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-29T05:35:02.444Z"
+  "lastAutoClassified": "2026-12-29T14:04:49.888Z"
 }
