@@ -2508,8 +2508,16 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "퀵 정렬": {
+      "title": "퀵 정렬",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-31T02:49:07.249Z"
+  "lastAutoClassified": "2026-12-31T14:02:33.586Z"
 }
