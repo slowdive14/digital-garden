@@ -2444,8 +2444,72 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "Day18_07 중 None이 나오는 이유와 출력 횟수 세기": {
+      "title": "Day18_07 중 None이 나오는 이유와 출력 횟수 세기",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "Day18_07 중 틀리기 쉬운 return 문제 모음": {
+      "title": "Day18_07 중 틀리기 쉬운 return 문제 모음",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "Day18_07.4 중 map과 lambda": {
+      "title": "Day18_07.4 중 map과 lambda",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "Day18_07.6 중 재귀 함수 카운트다운": {
+      "title": "Day18_07.6 중 재귀 함수 카운트다운",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "Day18_07.6 중 피보나치는 종료 조건에서 거슬러 올라오며 계산한다": {
+      "title": "Day18_07.6 중 피보나치는 종료 조건에서 거슬러 올라오며 계산한다",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "Day18_08.1 중 클래스와 self": {
+      "title": "Day18_08.1 중 클래스와 self",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "정렬 지도": {
+      "title": "정렬 지도",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "힙 정렬": {
+      "title": "힙 정렬",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-29T14:04:49.888Z"
+  "lastAutoClassified": "2026-12-31T02:49:07.249Z"
 }

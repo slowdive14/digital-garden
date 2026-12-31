@@ -8,7 +8,7 @@ cardSummary: 읽고 배운 것을 메모 씨앗으로 심고 가꾸는 정원입
 <div class="garden-hero">
 <p class="garden-lead">읽고 배운 것을 메모 씨앗으로 심고 가꾸는 정원입니다.</p>
 <p class="garden-sub">완성된 글보다 자라는 중인 생각이 더 많습니다. 링크를 따라 천천히 걸어 보세요.</p>
-<p class="garden-count">2022년부터 심은 노트 450개</p>
+<p class="garden-count">2022년부터 심은 노트 458개</p>
 </div>
 
 > [!quote]
@@ -19,14 +19,14 @@ cardSummary: 읽고 배운 것을 메모 씨앗으로 심고 가꾸는 정원입
 
 <!-- recent:start: 동기화할 때 실제 수정일 순으로 자동으로 채웁니다. 직접 고치지 마세요. -->
 
-- <span class="recent-date">2026.12.29</span> <span class="kind-mark kind-cs"></span> [[Day16_07.3 중 kwargs와 items()로 하나씩 꺼내기|Day16_07.3 중 kwargs와 items()로 하나씩 꺼내기]] <span class="recent-kind">CS·통계 메모</span>
-- <span class="recent-date is-repeat">2026.12.29</span> <span class="kind-mark kind-cs"></span> [[Day15_07.2 중 함수를 돌려주는 함수|Day15_07.2 중 함수를 돌려주는 함수]] <span class="recent-kind">CS·통계 메모</span>
-- <span class="recent-date is-repeat">2026.12.29</span> <span class="kind-mark kind-opinion"></span> [[영어공부를 9년간 지속할 수 있었던 작은 비결|영어공부를 9년간 지속할 수 있었던 작은 비결]] <span class="recent-kind">의견</span>
-- <span class="recent-date">2026.12.28</span> <span class="kind-mark kind-permanent"></span> [[P - 쉬지 말고 적어라|쉬지 말고 적어라]] <span class="recent-kind">문헌 메모</span>
-- <span class="recent-date is-repeat">2026.12.28</span> <span class="kind-mark kind-cs"></span> [[Day15_07 중 return이 필요한 이유 (밥 짓기)|Day15_07 중 return이 필요한 이유 (밥 짓기)]] <span class="recent-kind">CS·통계 메모</span>
-- <span class="recent-date is-repeat">2026.12.28</span> <span class="kind-mark kind-cs"></span> [[Day15_07 중 함수 두 개 연결해 할인 계산|Day15_07 중 함수 두 개 연결해 할인 계산]] <span class="recent-kind">CS·통계 메모</span>
-- <span class="recent-date is-repeat">2026.12.28</span> <span class="kind-mark kind-cs"></span> [[Day15_07 중 print와 return 차이|Day15_07 중 print와 return 차이]] <span class="recent-kind">CS·통계 메모</span>
-- <span class="recent-date is-repeat">2026.12.28</span> <span class="kind-mark kind-cs"></span> [[Day15_07 중 매개변수와 인수 차이|Day15_07 중 매개변수와 인수 차이]] <span class="recent-kind">CS·통계 메모</span>
+- <span class="recent-date">2026.12.31</span> <span class="kind-mark kind-cs"></span> [[Day18_08.1 중 클래스와 self|Day18_08.1 중 클래스와 self]] <span class="recent-kind">CS·통계 메모</span>
+- <span class="recent-date is-repeat">2026.12.31</span> <span class="kind-mark kind-cs"></span> [[Day18_07 중 None이 나오는 이유와 출력 횟수 세기|Day18_07 중 None이 나오는 이유와 출력 횟수 세기]] <span class="recent-kind">CS·통계 메모</span>
+- <span class="recent-date is-repeat">2026.12.31</span> <span class="kind-mark kind-cs"></span> [[Day18_07 중 틀리기 쉬운 return 문제 모음|Day18_07 중 틀리기 쉬운 return 문제 모음]] <span class="recent-kind">CS·통계 메모</span>
+- <span class="recent-date is-repeat">2026.12.31</span> <span class="kind-mark kind-cs"></span> [[Day18_07.6 중 피보나치는 종료 조건에서 거슬러 올라오며 계산한다|Day18_07.6 중 피보나치는 종료 조건에서 거슬러 올라오며 계산한다]] <span class="recent-kind">CS·통계 메모</span>
+- <span class="recent-date is-repeat">2026.12.31</span> <span class="kind-mark kind-cs"></span> [[Day18_07.6 중 재귀 함수 카운트다운|Day18_07.6 중 재귀 함수 카운트다운]] <span class="recent-kind">CS·통계 메모</span>
+- <span class="recent-date is-repeat">2026.12.31</span> <span class="kind-mark kind-cs"></span> [[Day18_07.4 중 map과 lambda|Day18_07.4 중 map과 lambda]] <span class="recent-kind">CS·통계 메모</span>
+- <span class="recent-date is-repeat">2026.12.31</span> <span class="kind-mark kind-cs"></span> [[힙 정렬|힙 정렬]] <span class="recent-kind">CS·통계 메모</span>
+- <span class="recent-date is-repeat">2026.12.31</span> <span class="kind-mark kind-cs"></span> [[정렬 지도|정렬 지도]] <span class="recent-kind">CS·통계 메모</span>
 
 <!-- recent:end -->
 
