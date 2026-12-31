@@ -1,6 +1,7 @@
 import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/config-loader"
 import GardenMap from "./custom/GardenMap"
 import NoteMeta from "./custom/NoteMeta"
+import NoteWidget from "./custom/NoteWidget"
 import TopicNav from "./custom/TopicNav"
 import GardenSearch from "./custom/GardenSearch"
 import { CustomOgImages, CustomOgImagesEmitterName } from "@quartz-community/og-image"
@@ -21,7 +22,7 @@ const base = await loadQuartzLayout()
 export const layout = await loadQuartzLayout({
   defaults: {
     left: [...(base.defaults.left ?? []), TopicNav(), GardenSearch()],
-    beforeBody: [...(base.defaults.beforeBody ?? []), NoteMeta()],
+    beforeBody: [...(base.defaults.beforeBody ?? []), NoteMeta(), NoteWidget()],
     right: [GardenMap(), ...(base.defaults.right ?? [])],
   },
 })

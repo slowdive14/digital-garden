@@ -1,0 +1,38 @@
+.note-widget {
+  margin: 1.2rem 0;
+  line-height: 1.6;
+
+  // In a hover preview the code does not run.
+  &:empty::before {
+    content: "노트를 열면 여기에 움직이는 그림이 나옵니다.";
+    color: var(--gray);
+    font-size: 0.9rem;
+  }
+
+  // Plain "monospace" falls back to a dated Korean system font on Windows.
+  [style*="monospace"] {
+    font-family: var(--codeFont) !important;
+  }
+
+  // The drawings bring their own dark panel; plain browser buttons would clash.
+  button {
+    min-height: 2.4rem;
+    padding: 0.35rem 1rem;
+    border: 1px solid #55575f;
+    border-radius: 8px;
+    background: #2e3037;
+    color: #f1f1f1;
+    font-family: var(--bodyFont);
+    font-size: 0.9rem;
+    cursor: pointer;
+
+    &:hover {
+      background: #3b3e47;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #9fe1cb;
+      outline-offset: 2px;
+    }
+  }
+}

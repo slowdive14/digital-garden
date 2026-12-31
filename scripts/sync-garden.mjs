@@ -224,8 +224,30 @@ function obsidianUrisToWikilinks(text) {
   })
 }
 
+// ```dataviewjs blocks draw interactive figures in Obsidian. Hand the code to the
+// page (custom/noteWidget.inline.ts runs it) instead of showing it as text. It goes
+// into an attribute, so search and previews do not index it. Symbols become HTML
+// entities to keep Markdown away from them; letters, digits and the characters of
+// phone numbers and e-mail addresses stay as they are, or the privacy check could
+// not read them.
+function dataviewToWidgets(text, fileTitle) {
+  return text.replace(
+    /^([ \t]*)(```+|~~~+)dataviewjs[ \t]*\r?\n([\s\S]*?)\r?\n[ \t]*\2[ \t]*$/gm,
+    (_, indent, fence, code) => {
+      if (/\bapp\.|\bdv\.(?!(?:container|el|paragraph|span|header)\b)/.test(code)) {
+        console.warn(`  ! 볼트를 읽는 dataviewjs는 웹에서 실행할 수 없어 뺐음: ${fileTitle}`)
+        return ""
+      }
+      const safe = code
+        .replace(/\r/g, "")
+        .replace(/[^\p{L}\p{N} .@:/+-]/gu, (c) => `&#${c.codePointAt(0)};`)
+      return `${indent}<div class="note-widget" data-code="${safe}"></div>`
+    },
+  )
+}
+
 function normalizeBody(body, data, fileTitle) {
-  let out = body
+  let out = dataviewToWidgets(body, fileTitle)
   // Old vault links pointed at a `_notes/` folder that no longer exists.
   out = out.replace(/\[\[_notes\//g, "[[")
   out = admonitionsToCallouts(out)

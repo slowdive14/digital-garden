@@ -136,3 +136,11 @@ Windows 작업 스케줄러의 `DigitalGarden-Publish` 작업이 매일 밤 11�
 저장소가 연결되기 전에는 `garden:publish`가 복사와 검사까지만 하고 멈춥니다. Quartz 원본 저장소(`jackyzha0/quartz`)로는 절대 푸시하지 않도록 막혀 있습니다.
 
 개인 도메인을 쓰지 않는 동안은 `quartz.config.yaml`의 `cname` 플러그인을 꺼 두어야 합니다. 켜 두면 `slowdive14.github.io`를 개인 도메인으로 선언하는 파일이 생겨 사이트 주소가 꼬입니다.
+
+## 노트 속 움직이는 그림 (dataviewjs)
+
+노트에 `dataviewjs` 코드 블록으로 넣은 그림은 웹에서도 버튼까지 그대로 동작합니다. 동기화가 코드를 페이지에 옮기고(`scripts/sync-garden.mjs`의 `dataviewToWidgets`), 노트를 열면 실행합니다(`custom/noteWidget.inline.ts`).
+
+- **되는 것:** `dv.container`에 직접 그리는 코드. `dv.el`, `dv.paragraph`, `dv.header`, `dv.span`도 쓸 수 있습니다.
+- **안 되는 것:** `dv.pages()`, `dv.list()`, `app.…`처럼 볼트의 다른 노트를 읽는 코드. 이런 블록은 웹에서 빼고 배포 기록에 알려 줍니다.
+- 코드 안의 글자도 개인정보 검사를 받습니다. 코드는 방문자에게 공개됩니다.

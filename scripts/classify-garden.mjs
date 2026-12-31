@@ -117,7 +117,7 @@ async function main() {
     notes = picked
       .filter(([name]) => contentFiles.has(name))
       .map(([name, v]) => {
-        const text = matter(fs.readFileSync(contentFiles.get(name), "utf8")).content.replace(/\s+/g, " ")
+        const text = matter(fs.readFileSync(contentFiles.get(name), "utf8")).content.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")
         return { name, title: v.title, folder: "", text: text.slice(0, 1500), expected: v.hubs }
       })
   }
