@@ -2516,8 +2516,40 @@
       ],
       "confidence": "high",
       "by": "gemini"
+    },
+    "Day19_08.2 중 super()로 부모 것에 덧붙이기": {
+      "title": "Day19_08.2 중 super()로 부모 것에 덧붙이기",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "Day19_08.2 중 오버라이딩": {
+      "title": "Day19_08.2 중 오버라이딩",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "Day19_08.2 중 오버라이딩과 다형성 (준비운동)": {
+      "title": "Day19_08.2 중 오버라이딩과 다형성 (준비운동)",
+      "hubs": [
+        "프로그래밍과 알고리즘"
+      ],
+      "confidence": "high",
+      "by": "gemini"
+    },
+    "퀵 정렬이 가장 느려지는 경우": {
+      "title": "퀵 정렬이 가장 느려지는 경우",
+      "hubs": [
+        "컴퓨터 시스템"
+      ],
+      "confidence": "high",
+      "by": "gemini"
     }
   },
   "restructuredAt": "2026-11-21",
-  "lastAutoClassified": "2026-12-31T14:02:33.586Z"
+  "lastAutoClassified": "2027-01-01T14:06:51.249Z"
 }
